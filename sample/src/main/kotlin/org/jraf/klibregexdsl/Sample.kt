@@ -25,46 +25,46 @@
 package org.jraf.klibregexdsl
 
 fun main() {
-    val localPart = UnionCharacterClass(
-        RangeCharacterClass('a'..'z'),
-        RangeCharacterClass('A'..'Z'),
-        RangeCharacterClass('0'..'9'),
-        SimpleCharacterClass('.', '+', '-'),
-    ).repeated(1..255)
+  val localPart = UnionCharacterClass(
+    RangeCharacterClass('a'..'z'),
+    RangeCharacterClass('A'..'Z'),
+    RangeCharacterClass('0'..'9'),
+    SimpleCharacterClass('.', '+', '-'),
+  ).repeated(1..255)
 
-    val at = Characters("@")
+  val at = Characters("@")
 
-    val domain = IntersectionCharacterClass(
-        UnionCharacterClass(
-            AlphanumericCharacter,
-            SimpleCharacterClass('.', '-'),
-        ),
-        NegationCharacterClass(SimpleCharacterClass('@'))
-    ).oneOrMoreTimes()
+  val domain = IntersectionCharacterClass(
+    UnionCharacterClass(
+      AlphanumericCharacter,
+      SimpleCharacterClass('.', '-'),
+    ),
+    NegationCharacterClass(SimpleCharacterClass('@')),
+  ).oneOrMoreTimes()
 
-    val tld = Group(
-        Either(
-            Characters(".com"),
-            Characters(".net"),
-            Characters(".edu"),
-            Characters(".org"),
-        )
-    )
-    val emailRegexNode = Sequence(
-        localPart,
-        at,
-        domain,
-        tld
-    )
+  val tld = Group(
+    Either(
+      Characters(".com"),
+      Characters(".net"),
+      Characters(".edu"),
+      Characters(".org"),
+    ),
+  )
+  val emailRegexNode = Sequence(
+    localPart,
+    at,
+    domain,
+    tld,
+  )
 
-    println(emailRegexNode)
+  println(emailRegexNode)
 
-    val emailRegex = emailRegexNode.toRegex()
+  val emailRegex = emailRegexNode.toRegex()
 
-    println(emailRegex.matches("a@a.com"))
-    println(emailRegex.matches("ab@cd.com"))
-    println(emailRegex.matches("te.st-foo+04@cd.com"))
-    println(emailRegex.matches("te.st-foo+04@example.net"))
-    println(emailRegex.matches("te.st-foo+04@testo65.example.net"))
-    println(emailRegex.matches("te.st-foo+04@testo65.ex@mple.net"))
+  println(emailRegex.matches("a@a.com"))
+  println(emailRegex.matches("ab@cd.com"))
+  println(emailRegex.matches("te.st-foo+04@cd.com"))
+  println(emailRegex.matches("te.st-foo+04@example.net"))
+  println(emailRegex.matches("te.st-foo+04@testo65.example.net"))
+  println(emailRegex.matches("te.st-foo+04@testo65.ex@mple.net"))
 }

@@ -30,49 +30,49 @@ package org.jraf.klibregexdsl
 private val NEED_ESCAPE_CHARACTERS = setOf('-', ']', '\\')
 
 private val Char.escapeIfNeeded: String
-    get() = if (this in NEED_ESCAPE_CHARACTERS) "\\$this" else this.toString()
+  get() = if (this in NEED_ESCAPE_CHARACTERS) "\\$this" else this.toString()
 
 abstract class CharacterClass : RegexNode() {
-    abstract fun rangeString(): String
-    override fun toString() = "[${rangeString()}]"
+  abstract fun rangeString(): String
+  override fun toString() = "[${rangeString()}]"
 }
 
 class SimpleCharacterClass(private vararg val allowedCharacters: Char) : CharacterClass() {
-    override fun rangeString() =
-        allowedCharacters.joinToString(separator = "") { it.escapeIfNeeded }
+  override fun rangeString() =
+    allowedCharacters.joinToString(separator = "") { it.escapeIfNeeded }
 }
 
 fun characterClass(vararg allowedCharacters: Char): CharacterClass = SimpleCharacterClass(*allowedCharacters)
 
 
 class NegationCharacterClass(private val characterClass: CharacterClass) : CharacterClass() {
-    override fun rangeString() = characterClass.rangeString()
-    override fun toString() = "[^${rangeString()}]"
+  override fun rangeString() = characterClass.rangeString()
+  override fun toString() = "[^${rangeString()}]"
 }
 
 fun negation(characterClass: CharacterClass): CharacterClass = NegationCharacterClass(characterClass)
 
 
 class RangeCharacterClass(private val range: CharRange) : CharacterClass() {
-    override fun rangeString() = "${range.first}-${range.last}"
+  override fun rangeString() = "${range.first}-${range.last}"
 }
 
 fun characterClass(range: CharRange): CharacterClass = RangeCharacterClass(range)
 
 
 class UnionCharacterClass(private vararg val characterClasses: CharacterClass) : CharacterClass() {
-    override fun rangeString() = characterClasses.joinToString(separator = "") { it.rangeString() }
+  override fun rangeString() = characterClasses.joinToString(separator = "") { it.rangeString() }
 }
 
 fun union(vararg characterClasses: CharacterClass): CharacterClass = UnionCharacterClass(*characterClasses)
 
 
 class IntersectionCharacterClass(private vararg val characterClasses: CharacterClass) : CharacterClass() {
-    override fun rangeString() = characterClasses.joinToString(separator = "&&")
+  override fun rangeString() = characterClasses.joinToString(separator = "&&")
 }
 
 fun intersection(vararg characterClasses: CharacterClass): CharacterClass =
-    IntersectionCharacterClass(*characterClasses)
+  IntersectionCharacterClass(*characterClasses)
 
 // endregion
 
@@ -168,6 +168,6 @@ val LineBreak: CharacterClass = hardCodedCharacterClass("\\R")
 
 
 internal fun hardCodedCharacterClass(hardcoded: String): CharacterClass = object : CharacterClass() {
-    override fun rangeString() = hardcoded
-    override fun toString() = hardcoded
+  override fun rangeString() = hardcoded
+  override fun toString() = hardcoded
 }

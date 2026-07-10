@@ -1,0 +1,227 @@
+// Klib ABI Dump
+// Targets: [js]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jraf.klibregexdsl:klibregexdsl>
+final enum class org.jraf.klibregexdsl/QuantifierType : kotlin/Enum<org.jraf.klibregexdsl/QuantifierType> { // org.jraf.klibregexdsl/QuantifierType|null[0]
+    enum entry GREEDY // org.jraf.klibregexdsl/QuantifierType.GREEDY|null[0]
+    enum entry POSSESSIVE // org.jraf.klibregexdsl/QuantifierType.POSSESSIVE|null[0]
+    enum entry RELUCTANT // org.jraf.klibregexdsl/QuantifierType.RELUCTANT|null[0]
+
+    final val entries // org.jraf.klibregexdsl/QuantifierType.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<org.jraf.klibregexdsl/QuantifierType> // org.jraf.klibregexdsl/QuantifierType.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): org.jraf.klibregexdsl/QuantifierType // org.jraf.klibregexdsl/QuantifierType.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<org.jraf.klibregexdsl/QuantifierType> // org.jraf.klibregexdsl/QuantifierType.values|values#static(){}[0]
+}
+
+abstract class org.jraf.klibregexdsl/CharacterClass : org.jraf.klibregexdsl/RegexNode { // org.jraf.klibregexdsl/CharacterClass|null[0]
+    constructor <init>() // org.jraf.klibregexdsl/CharacterClass.<init>|<init>(){}[0]
+
+    abstract fun rangeString(): kotlin/String // org.jraf.klibregexdsl/CharacterClass.rangeString|rangeString(){}[0]
+    open fun toString(): kotlin/String // org.jraf.klibregexdsl/CharacterClass.toString|toString(){}[0]
+}
+
+abstract class org.jraf.klibregexdsl/RegexNode { // org.jraf.klibregexdsl/RegexNode|null[0]
+    constructor <init>() // org.jraf.klibregexdsl/RegexNode.<init>|<init>(){}[0]
+
+    final fun toRegex(): kotlin.text/Regex // org.jraf.klibregexdsl/RegexNode.toRegex|toRegex(){}[0]
+}
+
+final class org.jraf.klibregexdsl/Characters : org.jraf.klibregexdsl/RegexNode { // org.jraf.klibregexdsl/Characters|null[0]
+    constructor <init>(kotlin/String) // org.jraf.klibregexdsl/Characters.<init>|<init>(kotlin.String){}[0]
+
+    final fun toString(): kotlin/String // org.jraf.klibregexdsl/Characters.toString|toString(){}[0]
+}
+
+final class org.jraf.klibregexdsl/Either : org.jraf.klibregexdsl/RegexNode { // org.jraf.klibregexdsl/Either|null[0]
+    constructor <init>(kotlin/Array<out org.jraf.klibregexdsl/RegexNode>...) // org.jraf.klibregexdsl/Either.<init>|<init>(kotlin.Array<out|org.jraf.klibregexdsl.RegexNode>...){}[0]
+
+    final fun toString(): kotlin/String // org.jraf.klibregexdsl/Either.toString|toString(){}[0]
+}
+
+final class org.jraf.klibregexdsl/Group : org.jraf.klibregexdsl/RegexNode { // org.jraf.klibregexdsl/Group|null[0]
+    constructor <init>(org.jraf.klibregexdsl/RegexNode) // org.jraf.klibregexdsl/Group.<init>|<init>(org.jraf.klibregexdsl.RegexNode){}[0]
+
+    final fun toString(): kotlin/String // org.jraf.klibregexdsl/Group.toString|toString(){}[0]
+}
+
+final class org.jraf.klibregexdsl/IndexedBackReference : org.jraf.klibregexdsl/BackReference { // org.jraf.klibregexdsl/IndexedBackReference|null[0]
+    constructor <init>(kotlin/Int) // org.jraf.klibregexdsl/IndexedBackReference.<init>|<init>(kotlin.Int){}[0]
+
+    final fun toString(): kotlin/String // org.jraf.klibregexdsl/IndexedBackReference.toString|toString(){}[0]
+}
+
+final class org.jraf.klibregexdsl/IntersectionCharacterClass : org.jraf.klibregexdsl/CharacterClass { // org.jraf.klibregexdsl/IntersectionCharacterClass|null[0]
+    constructor <init>(kotlin/Array<out org.jraf.klibregexdsl/CharacterClass>...) // org.jraf.klibregexdsl/IntersectionCharacterClass.<init>|<init>(kotlin.Array<out|org.jraf.klibregexdsl.CharacterClass>...){}[0]
+
+    final fun rangeString(): kotlin/String // org.jraf.klibregexdsl/IntersectionCharacterClass.rangeString|rangeString(){}[0]
+}
+
+final class org.jraf.klibregexdsl/NamedBackReference : org.jraf.klibregexdsl/BackReference { // org.jraf.klibregexdsl/NamedBackReference|null[0]
+    constructor <init>(kotlin/String) // org.jraf.klibregexdsl/NamedBackReference.<init>|<init>(kotlin.String){}[0]
+
+    final fun toString(): kotlin/String // org.jraf.klibregexdsl/NamedBackReference.toString|toString(){}[0]
+}
+
+final class org.jraf.klibregexdsl/NamedGroup : org.jraf.klibregexdsl/RegexNode { // org.jraf.klibregexdsl/NamedGroup|null[0]
+    constructor <init>(org.jraf.klibregexdsl/RegexNode, kotlin/String) // org.jraf.klibregexdsl/NamedGroup.<init>|<init>(org.jraf.klibregexdsl.RegexNode;kotlin.String){}[0]
+
+    final fun toString(): kotlin/String // org.jraf.klibregexdsl/NamedGroup.toString|toString(){}[0]
+}
+
+final class org.jraf.klibregexdsl/NegationCharacterClass : org.jraf.klibregexdsl/CharacterClass { // org.jraf.klibregexdsl/NegationCharacterClass|null[0]
+    constructor <init>(org.jraf.klibregexdsl/CharacterClass) // org.jraf.klibregexdsl/NegationCharacterClass.<init>|<init>(org.jraf.klibregexdsl.CharacterClass){}[0]
+
+    final fun rangeString(): kotlin/String // org.jraf.klibregexdsl/NegationCharacterClass.rangeString|rangeString(){}[0]
+    final fun toString(): kotlin/String // org.jraf.klibregexdsl/NegationCharacterClass.toString|toString(){}[0]
+}
+
+final class org.jraf.klibregexdsl/NonCapturingGroup : org.jraf.klibregexdsl/RegexNode { // org.jraf.klibregexdsl/NonCapturingGroup|null[0]
+    constructor <init>(org.jraf.klibregexdsl/RegexNode) // org.jraf.klibregexdsl/NonCapturingGroup.<init>|<init>(org.jraf.klibregexdsl.RegexNode){}[0]
+
+    final fun toString(): kotlin/String // org.jraf.klibregexdsl/NonCapturingGroup.toString|toString(){}[0]
+}
+
+final class org.jraf.klibregexdsl/Quantifier : org.jraf.klibregexdsl/RegexNode { // org.jraf.klibregexdsl/Quantifier|null[0]
+    constructor <init>(org.jraf.klibregexdsl/RegexNode, kotlin/Int, kotlin/Int?, org.jraf.klibregexdsl/QuantifierType = ...) // org.jraf.klibregexdsl/Quantifier.<init>|<init>(org.jraf.klibregexdsl.RegexNode;kotlin.Int;kotlin.Int?;org.jraf.klibregexdsl.QuantifierType){}[0]
+    constructor <init>(org.jraf.klibregexdsl/RegexNode, kotlin/Int, org.jraf.klibregexdsl/QuantifierType = ...) // org.jraf.klibregexdsl/Quantifier.<init>|<init>(org.jraf.klibregexdsl.RegexNode;kotlin.Int;org.jraf.klibregexdsl.QuantifierType){}[0]
+
+    final fun toString(): kotlin/String // org.jraf.klibregexdsl/Quantifier.toString|toString(){}[0]
+}
+
+final class org.jraf.klibregexdsl/RangeCharacterClass : org.jraf.klibregexdsl/CharacterClass { // org.jraf.klibregexdsl/RangeCharacterClass|null[0]
+    constructor <init>(kotlin.ranges/CharRange) // org.jraf.klibregexdsl/RangeCharacterClass.<init>|<init>(kotlin.ranges.CharRange){}[0]
+
+    final fun rangeString(): kotlin/String // org.jraf.klibregexdsl/RangeCharacterClass.rangeString|rangeString(){}[0]
+}
+
+final class org.jraf.klibregexdsl/Raw : org.jraf.klibregexdsl/RegexNode { // org.jraf.klibregexdsl/Raw|null[0]
+    constructor <init>(kotlin/String) // org.jraf.klibregexdsl/Raw.<init>|<init>(kotlin.String){}[0]
+
+    final fun toString(): kotlin/String // org.jraf.klibregexdsl/Raw.toString|toString(){}[0]
+}
+
+final class org.jraf.klibregexdsl/Sequence : org.jraf.klibregexdsl/RegexNode { // org.jraf.klibregexdsl/Sequence|null[0]
+    constructor <init>(kotlin/Array<out org.jraf.klibregexdsl/RegexNode>...) // org.jraf.klibregexdsl/Sequence.<init>|<init>(kotlin.Array<out|org.jraf.klibregexdsl.RegexNode>...){}[0]
+
+    final fun toString(): kotlin/String // org.jraf.klibregexdsl/Sequence.toString|toString(){}[0]
+}
+
+final class org.jraf.klibregexdsl/SimpleCharacterClass : org.jraf.klibregexdsl/CharacterClass { // org.jraf.klibregexdsl/SimpleCharacterClass|null[0]
+    constructor <init>(kotlin/CharArray...) // org.jraf.klibregexdsl/SimpleCharacterClass.<init>|<init>(kotlin.CharArray...){}[0]
+
+    final fun rangeString(): kotlin/String // org.jraf.klibregexdsl/SimpleCharacterClass.rangeString|rangeString(){}[0]
+}
+
+final class org.jraf.klibregexdsl/UnionCharacterClass : org.jraf.klibregexdsl/CharacterClass { // org.jraf.klibregexdsl/UnionCharacterClass|null[0]
+    constructor <init>(kotlin/Array<out org.jraf.klibregexdsl/CharacterClass>...) // org.jraf.klibregexdsl/UnionCharacterClass.<init>|<init>(kotlin.Array<out|org.jraf.klibregexdsl.CharacterClass>...){}[0]
+
+    final fun rangeString(): kotlin/String // org.jraf.klibregexdsl/UnionCharacterClass.rangeString|rangeString(){}[0]
+}
+
+sealed class org.jraf.klibregexdsl/BackReference : org.jraf.klibregexdsl/RegexNode // org.jraf.klibregexdsl/BackReference|null[0]
+
+final val org.jraf.klibregexdsl/AllAscii // org.jraf.klibregexdsl/AllAscii|{}AllAscii[0]
+    final fun <get-AllAscii>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/AllAscii.<get-AllAscii>|<get-AllAscii>(){}[0]
+final val org.jraf.klibregexdsl/AlphanumericCharacter // org.jraf.klibregexdsl/AlphanumericCharacter|{}AlphanumericCharacter[0]
+    final fun <get-AlphanumericCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/AlphanumericCharacter.<get-AlphanumericCharacter>|<get-AlphanumericCharacter>(){}[0]
+final val org.jraf.klibregexdsl/AnyCharacter // org.jraf.klibregexdsl/AnyCharacter|{}AnyCharacter[0]
+    final fun <get-AnyCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/AnyCharacter.<get-AnyCharacter>|<get-AnyCharacter>(){}[0]
+final val org.jraf.klibregexdsl/AnyCharacterExceptOneInTheGreekBlock // org.jraf.klibregexdsl/AnyCharacterExceptOneInTheGreekBlock|{}AnyCharacterExceptOneInTheGreekBlock[0]
+    final fun <get-AnyCharacterExceptOneInTheGreekBlock>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/AnyCharacterExceptOneInTheGreekBlock.<get-AnyCharacterExceptOneInTheGreekBlock>|<get-AnyCharacterExceptOneInTheGreekBlock>(){}[0]
+final val org.jraf.klibregexdsl/AnyLetterExceptAnUppercaseLetter // org.jraf.klibregexdsl/AnyLetterExceptAnUppercaseLetter|{}AnyLetterExceptAnUppercaseLetter[0]
+    final fun <get-AnyLetterExceptAnUppercaseLetter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/AnyLetterExceptAnUppercaseLetter.<get-AnyLetterExceptAnUppercaseLetter>|<get-AnyLetterExceptAnUppercaseLetter>(){}[0]
+final val org.jraf.klibregexdsl/AsciiAlphabeticCharacter // org.jraf.klibregexdsl/AsciiAlphabeticCharacter|{}AsciiAlphabeticCharacter[0]
+    final fun <get-AsciiAlphabeticCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/AsciiAlphabeticCharacter.<get-AsciiAlphabeticCharacter>|<get-AsciiAlphabeticCharacter>(){}[0]
+final val org.jraf.klibregexdsl/BeginningOfInput // org.jraf.klibregexdsl/BeginningOfInput|{}BeginningOfInput[0]
+    final fun <get-BeginningOfInput>(): org.jraf.klibregexdsl/RegexNode // org.jraf.klibregexdsl/BeginningOfInput.<get-BeginningOfInput>|<get-BeginningOfInput>(){}[0]
+final val org.jraf.klibregexdsl/BeginningOfLine // org.jraf.klibregexdsl/BeginningOfLine|{}BeginningOfLine[0]
+    final fun <get-BeginningOfLine>(): org.jraf.klibregexdsl/RegexNode // org.jraf.klibregexdsl/BeginningOfLine.<get-BeginningOfLine>|<get-BeginningOfLine>(){}[0]
+final val org.jraf.klibregexdsl/CharacterInTheGreekBlock // org.jraf.klibregexdsl/CharacterInTheGreekBlock|{}CharacterInTheGreekBlock[0]
+    final fun <get-CharacterInTheGreekBlock>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/CharacterInTheGreekBlock.<get-CharacterInTheGreekBlock>|<get-CharacterInTheGreekBlock>(){}[0]
+final val org.jraf.klibregexdsl/ControlCharacter // org.jraf.klibregexdsl/ControlCharacter|{}ControlCharacter[0]
+    final fun <get-ControlCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/ControlCharacter.<get-ControlCharacter>|<get-ControlCharacter>(){}[0]
+final val org.jraf.klibregexdsl/CurrencySymbol // org.jraf.klibregexdsl/CurrencySymbol|{}CurrencySymbol[0]
+    final fun <get-CurrencySymbol>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/CurrencySymbol.<get-CurrencySymbol>|<get-CurrencySymbol>(){}[0]
+final val org.jraf.klibregexdsl/DecimalDigit // org.jraf.klibregexdsl/DecimalDigit|{}DecimalDigit[0]
+    final fun <get-DecimalDigit>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/DecimalDigit.<get-DecimalDigit>|<get-DecimalDigit>(){}[0]
+final val org.jraf.klibregexdsl/Digit // org.jraf.klibregexdsl/Digit|{}Digit[0]
+    final fun <get-Digit>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/Digit.<get-Digit>|<get-Digit>(){}[0]
+final val org.jraf.klibregexdsl/EndOfInput // org.jraf.klibregexdsl/EndOfInput|{}EndOfInput[0]
+    final fun <get-EndOfInput>(): org.jraf.klibregexdsl/RegexNode // org.jraf.klibregexdsl/EndOfInput.<get-EndOfInput>|<get-EndOfInput>(){}[0]
+final val org.jraf.klibregexdsl/EndOfInputButForTheFinalTerminatorIfAny // org.jraf.klibregexdsl/EndOfInputButForTheFinalTerminatorIfAny|{}EndOfInputButForTheFinalTerminatorIfAny[0]
+    final fun <get-EndOfInputButForTheFinalTerminatorIfAny>(): org.jraf.klibregexdsl/RegexNode // org.jraf.klibregexdsl/EndOfInputButForTheFinalTerminatorIfAny.<get-EndOfInputButForTheFinalTerminatorIfAny>|<get-EndOfInputButForTheFinalTerminatorIfAny>(){}[0]
+final val org.jraf.klibregexdsl/EndOfLine // org.jraf.klibregexdsl/EndOfLine|{}EndOfLine[0]
+    final fun <get-EndOfLine>(): org.jraf.klibregexdsl/RegexNode // org.jraf.klibregexdsl/EndOfLine.<get-EndOfLine>|<get-EndOfLine>(){}[0]
+final val org.jraf.klibregexdsl/EndOfPreviousMatch // org.jraf.klibregexdsl/EndOfPreviousMatch|{}EndOfPreviousMatch[0]
+    final fun <get-EndOfPreviousMatch>(): org.jraf.klibregexdsl/RegexNode // org.jraf.klibregexdsl/EndOfPreviousMatch.<get-EndOfPreviousMatch>|<get-EndOfPreviousMatch>(){}[0]
+final val org.jraf.klibregexdsl/HexadecimalDigit // org.jraf.klibregexdsl/HexadecimalDigit|{}HexadecimalDigit[0]
+    final fun <get-HexadecimalDigit>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/HexadecimalDigit.<get-HexadecimalDigit>|<get-HexadecimalDigit>(){}[0]
+final val org.jraf.klibregexdsl/HorizontalWhitespaceCharacter // org.jraf.klibregexdsl/HorizontalWhitespaceCharacter|{}HorizontalWhitespaceCharacter[0]
+    final fun <get-HorizontalWhitespaceCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/HorizontalWhitespaceCharacter.<get-HorizontalWhitespaceCharacter>|<get-HorizontalWhitespaceCharacter>(){}[0]
+final val org.jraf.klibregexdsl/JavaLowerCase // org.jraf.klibregexdsl/JavaLowerCase|{}JavaLowerCase[0]
+    final fun <get-JavaLowerCase>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/JavaLowerCase.<get-JavaLowerCase>|<get-JavaLowerCase>(){}[0]
+final val org.jraf.klibregexdsl/JavaMirrored // org.jraf.klibregexdsl/JavaMirrored|{}JavaMirrored[0]
+    final fun <get-JavaMirrored>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/JavaMirrored.<get-JavaMirrored>|<get-JavaMirrored>(){}[0]
+final val org.jraf.klibregexdsl/JavaUpperCase // org.jraf.klibregexdsl/JavaUpperCase|{}JavaUpperCase[0]
+    final fun <get-JavaUpperCase>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/JavaUpperCase.<get-JavaUpperCase>|<get-JavaUpperCase>(){}[0]
+final val org.jraf.klibregexdsl/JavaWhitespace // org.jraf.klibregexdsl/JavaWhitespace|{}JavaWhitespace[0]
+    final fun <get-JavaWhitespace>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/JavaWhitespace.<get-JavaWhitespace>|<get-JavaWhitespace>(){}[0]
+final val org.jraf.klibregexdsl/LatinScriptCharacter // org.jraf.klibregexdsl/LatinScriptCharacter|{}LatinScriptCharacter[0]
+    final fun <get-LatinScriptCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/LatinScriptCharacter.<get-LatinScriptCharacter>|<get-LatinScriptCharacter>(){}[0]
+final val org.jraf.klibregexdsl/LineBreak // org.jraf.klibregexdsl/LineBreak|{}LineBreak[0]
+    final fun <get-LineBreak>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/LineBreak.<get-LineBreak>|<get-LineBreak>(){}[0]
+final val org.jraf.klibregexdsl/LowerCaseAlphabeticCharacter // org.jraf.klibregexdsl/LowerCaseAlphabeticCharacter|{}LowerCaseAlphabeticCharacter[0]
+    final fun <get-LowerCaseAlphabeticCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/LowerCaseAlphabeticCharacter.<get-LowerCaseAlphabeticCharacter>|<get-LowerCaseAlphabeticCharacter>(){}[0]
+final val org.jraf.klibregexdsl/NonDigit // org.jraf.klibregexdsl/NonDigit|{}NonDigit[0]
+    final fun <get-NonDigit>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/NonDigit.<get-NonDigit>|<get-NonDigit>(){}[0]
+final val org.jraf.klibregexdsl/NonHorizontalWhitespaceCharacter // org.jraf.klibregexdsl/NonHorizontalWhitespaceCharacter|{}NonHorizontalWhitespaceCharacter[0]
+    final fun <get-NonHorizontalWhitespaceCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/NonHorizontalWhitespaceCharacter.<get-NonHorizontalWhitespaceCharacter>|<get-NonHorizontalWhitespaceCharacter>(){}[0]
+final val org.jraf.klibregexdsl/NonVerticalWhitespaceCharacter // org.jraf.klibregexdsl/NonVerticalWhitespaceCharacter|{}NonVerticalWhitespaceCharacter[0]
+    final fun <get-NonVerticalWhitespaceCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/NonVerticalWhitespaceCharacter.<get-NonVerticalWhitespaceCharacter>|<get-NonVerticalWhitespaceCharacter>(){}[0]
+final val org.jraf.klibregexdsl/NonWhitespaceCharacter // org.jraf.klibregexdsl/NonWhitespaceCharacter|{}NonWhitespaceCharacter[0]
+    final fun <get-NonWhitespaceCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/NonWhitespaceCharacter.<get-NonWhitespaceCharacter>|<get-NonWhitespaceCharacter>(){}[0]
+final val org.jraf.klibregexdsl/NonWordBoundary // org.jraf.klibregexdsl/NonWordBoundary|{}NonWordBoundary[0]
+    final fun <get-NonWordBoundary>(): org.jraf.klibregexdsl/RegexNode // org.jraf.klibregexdsl/NonWordBoundary.<get-NonWordBoundary>|<get-NonWordBoundary>(){}[0]
+final val org.jraf.klibregexdsl/NonWordCharacter // org.jraf.klibregexdsl/NonWordCharacter|{}NonWordCharacter[0]
+    final fun <get-NonWordCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/NonWordCharacter.<get-NonWordCharacter>|<get-NonWordCharacter>(){}[0]
+final val org.jraf.klibregexdsl/PrintableCharacter // org.jraf.klibregexdsl/PrintableCharacter|{}PrintableCharacter[0]
+    final fun <get-PrintableCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/PrintableCharacter.<get-PrintableCharacter>|<get-PrintableCharacter>(){}[0]
+final val org.jraf.klibregexdsl/Punctuation // org.jraf.klibregexdsl/Punctuation|{}Punctuation[0]
+    final fun <get-Punctuation>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/Punctuation.<get-Punctuation>|<get-Punctuation>(){}[0]
+final val org.jraf.klibregexdsl/SpaceOrTab // org.jraf.klibregexdsl/SpaceOrTab|{}SpaceOrTab[0]
+    final fun <get-SpaceOrTab>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/SpaceOrTab.<get-SpaceOrTab>|<get-SpaceOrTab>(){}[0]
+final val org.jraf.klibregexdsl/UnicodeAlphabeticCharacter // org.jraf.klibregexdsl/UnicodeAlphabeticCharacter|{}UnicodeAlphabeticCharacter[0]
+    final fun <get-UnicodeAlphabeticCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/UnicodeAlphabeticCharacter.<get-UnicodeAlphabeticCharacter>|<get-UnicodeAlphabeticCharacter>(){}[0]
+final val org.jraf.klibregexdsl/UpperCaseAlphabeticCharacter // org.jraf.klibregexdsl/UpperCaseAlphabeticCharacter|{}UpperCaseAlphabeticCharacter[0]
+    final fun <get-UpperCaseAlphabeticCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/UpperCaseAlphabeticCharacter.<get-UpperCaseAlphabeticCharacter>|<get-UpperCaseAlphabeticCharacter>(){}[0]
+final val org.jraf.klibregexdsl/UppercaseLetter // org.jraf.klibregexdsl/UppercaseLetter|{}UppercaseLetter[0]
+    final fun <get-UppercaseLetter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/UppercaseLetter.<get-UppercaseLetter>|<get-UppercaseLetter>(){}[0]
+final val org.jraf.klibregexdsl/VERSION // org.jraf.klibregexdsl/VERSION|{}VERSION[0]
+    final fun <get-VERSION>(): kotlin/String // org.jraf.klibregexdsl/VERSION.<get-VERSION>|<get-VERSION>(){}[0]
+final val org.jraf.klibregexdsl/VerticalWhitespaceCharacter // org.jraf.klibregexdsl/VerticalWhitespaceCharacter|{}VerticalWhitespaceCharacter[0]
+    final fun <get-VerticalWhitespaceCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/VerticalWhitespaceCharacter.<get-VerticalWhitespaceCharacter>|<get-VerticalWhitespaceCharacter>(){}[0]
+final val org.jraf.klibregexdsl/VisibleCharacter // org.jraf.klibregexdsl/VisibleCharacter|{}VisibleCharacter[0]
+    final fun <get-VisibleCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/VisibleCharacter.<get-VisibleCharacter>|<get-VisibleCharacter>(){}[0]
+final val org.jraf.klibregexdsl/WhitespaceCharacter // org.jraf.klibregexdsl/WhitespaceCharacter|{}WhitespaceCharacter[0]
+    final fun <get-WhitespaceCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/WhitespaceCharacter.<get-WhitespaceCharacter>|<get-WhitespaceCharacter>(){}[0]
+final val org.jraf.klibregexdsl/WordBoundary // org.jraf.klibregexdsl/WordBoundary|{}WordBoundary[0]
+    final fun <get-WordBoundary>(): org.jraf.klibregexdsl/RegexNode // org.jraf.klibregexdsl/WordBoundary.<get-WordBoundary>|<get-WordBoundary>(){}[0]
+final val org.jraf.klibregexdsl/WordCharacter // org.jraf.klibregexdsl/WordCharacter|{}WordCharacter[0]
+    final fun <get-WordCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/WordCharacter.<get-WordCharacter>|<get-WordCharacter>(){}[0]
+
+final fun (org.jraf.klibregexdsl/RegexNode).org.jraf.klibregexdsl/onceOrNotAtAll(org.jraf.klibregexdsl/QuantifierType = ...): org.jraf.klibregexdsl/Quantifier // org.jraf.klibregexdsl/onceOrNotAtAll|onceOrNotAtAll@org.jraf.klibregexdsl.RegexNode(org.jraf.klibregexdsl.QuantifierType){}[0]
+final fun (org.jraf.klibregexdsl/RegexNode).org.jraf.klibregexdsl/oneOrMoreTimes(org.jraf.klibregexdsl/QuantifierType = ...): org.jraf.klibregexdsl/Quantifier // org.jraf.klibregexdsl/oneOrMoreTimes|oneOrMoreTimes@org.jraf.klibregexdsl.RegexNode(org.jraf.klibregexdsl.QuantifierType){}[0]
+final fun (org.jraf.klibregexdsl/RegexNode).org.jraf.klibregexdsl/repeated(kotlin.ranges/IntRange, org.jraf.klibregexdsl/QuantifierType = ...): org.jraf.klibregexdsl/Quantifier // org.jraf.klibregexdsl/repeated|repeated@org.jraf.klibregexdsl.RegexNode(kotlin.ranges.IntRange;org.jraf.klibregexdsl.QuantifierType){}[0]
+final fun (org.jraf.klibregexdsl/RegexNode).org.jraf.klibregexdsl/repeatedAtLeast(kotlin/Int, org.jraf.klibregexdsl/QuantifierType = ...): org.jraf.klibregexdsl/Quantifier // org.jraf.klibregexdsl/repeatedAtLeast|repeatedAtLeast@org.jraf.klibregexdsl.RegexNode(kotlin.Int;org.jraf.klibregexdsl.QuantifierType){}[0]
+final fun (org.jraf.klibregexdsl/RegexNode).org.jraf.klibregexdsl/repeatedExactly(kotlin/Int, org.jraf.klibregexdsl/QuantifierType = ...): org.jraf.klibregexdsl/Quantifier // org.jraf.klibregexdsl/repeatedExactly|repeatedExactly@org.jraf.klibregexdsl.RegexNode(kotlin.Int;org.jraf.klibregexdsl.QuantifierType){}[0]
+final fun (org.jraf.klibregexdsl/RegexNode).org.jraf.klibregexdsl/zeroOrMoreTimes(org.jraf.klibregexdsl/QuantifierType = ...): org.jraf.klibregexdsl/Quantifier // org.jraf.klibregexdsl/zeroOrMoreTimes|zeroOrMoreTimes@org.jraf.klibregexdsl.RegexNode(org.jraf.klibregexdsl.QuantifierType){}[0]
+final fun org.jraf.klibregexdsl/characterClass(kotlin.ranges/CharRange): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/characterClass|characterClass(kotlin.ranges.CharRange){}[0]
+final fun org.jraf.klibregexdsl/characterClass(kotlin/CharArray...): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/characterClass|characterClass(kotlin.CharArray...){}[0]
+final fun org.jraf.klibregexdsl/intersection(kotlin/Array<out org.jraf.klibregexdsl/CharacterClass>...): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/intersection|intersection(kotlin.Array<out|org.jraf.klibregexdsl.CharacterClass>...){}[0]
+final fun org.jraf.klibregexdsl/negation(org.jraf.klibregexdsl/CharacterClass): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/negation|negation(org.jraf.klibregexdsl.CharacterClass){}[0]
+final fun org.jraf.klibregexdsl/union(kotlin/Array<out org.jraf.klibregexdsl/CharacterClass>...): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/union|union(kotlin.Array<out|org.jraf.klibregexdsl.CharacterClass>...){}[0]

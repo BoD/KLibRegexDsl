@@ -1,0 +1,175 @@
+public abstract class org/jraf/klibregexdsl/BackReference : org/jraf/klibregexdsl/RegexNode {
+}
+
+public final class org/jraf/klibregexdsl/BoundaryMatchersKt {
+	public static final fun getBeginningOfInput ()Lorg/jraf/klibregexdsl/RegexNode;
+	public static final fun getBeginningOfLine ()Lorg/jraf/klibregexdsl/RegexNode;
+	public static final fun getEndOfInput ()Lorg/jraf/klibregexdsl/RegexNode;
+	public static final fun getEndOfInputButForTheFinalTerminatorIfAny ()Lorg/jraf/klibregexdsl/RegexNode;
+	public static final fun getEndOfLine ()Lorg/jraf/klibregexdsl/RegexNode;
+	public static final fun getEndOfPreviousMatch ()Lorg/jraf/klibregexdsl/RegexNode;
+	public static final fun getNonWordBoundary ()Lorg/jraf/klibregexdsl/RegexNode;
+	public static final fun getWordBoundary ()Lorg/jraf/klibregexdsl/RegexNode;
+}
+
+public abstract class org/jraf/klibregexdsl/CharacterClass : org/jraf/klibregexdsl/RegexNode {
+	public fun <init> ()V
+	public abstract fun rangeString ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/CharacterClassesKt {
+	public static final fun characterClass (Lkotlin/ranges/CharRange;)Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun characterClass ([C)Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAllAscii ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAlphanumericCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAnyCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAnyCharacterExceptOneInTheGreekBlock ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAnyLetterExceptAnUppercaseLetter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAsciiAlphabeticCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getCharacterInTheGreekBlock ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getControlCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getCurrencySymbol ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getDecimalDigit ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getDigit ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getHexadecimalDigit ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getHorizontalWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getJavaLowerCase ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getJavaMirrored ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getJavaUpperCase ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getJavaWhitespace ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getLatinScriptCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getLineBreak ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getLowerCaseAlphabeticCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getNonDigit ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getNonHorizontalWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getNonVerticalWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getNonWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getNonWordCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getPrintableCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getPunctuation ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getSpaceOrTab ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getUnicodeAlphabeticCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getUpperCaseAlphabeticCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getUppercaseLetter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getVerticalWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getVisibleCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getWordCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun intersection ([Lorg/jraf/klibregexdsl/CharacterClass;)Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun negation (Lorg/jraf/klibregexdsl/CharacterClass;)Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun union ([Lorg/jraf/klibregexdsl/CharacterClass;)Lorg/jraf/klibregexdsl/CharacterClass;
+}
+
+public final class org/jraf/klibregexdsl/Characters : org/jraf/klibregexdsl/RegexNode {
+	public fun <init> (Ljava/lang/String;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/Either : org/jraf/klibregexdsl/RegexNode {
+	public fun <init> ([Lorg/jraf/klibregexdsl/RegexNode;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/Group : org/jraf/klibregexdsl/RegexNode {
+	public fun <init> (Lorg/jraf/klibregexdsl/RegexNode;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/IndexedBackReference : org/jraf/klibregexdsl/BackReference {
+	public fun <init> (I)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/IntersectionCharacterClass : org/jraf/klibregexdsl/CharacterClass {
+	public fun <init> ([Lorg/jraf/klibregexdsl/CharacterClass;)V
+	public fun rangeString ()Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/NamedBackReference : org/jraf/klibregexdsl/BackReference {
+	public fun <init> (Ljava/lang/String;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/NamedGroup : org/jraf/klibregexdsl/RegexNode {
+	public fun <init> (Lorg/jraf/klibregexdsl/RegexNode;Ljava/lang/String;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/NegationCharacterClass : org/jraf/klibregexdsl/CharacterClass {
+	public fun <init> (Lorg/jraf/klibregexdsl/CharacterClass;)V
+	public fun rangeString ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/NonCapturingGroup : org/jraf/klibregexdsl/RegexNode {
+	public fun <init> (Lorg/jraf/klibregexdsl/RegexNode;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/Quantifier : org/jraf/klibregexdsl/RegexNode {
+	public fun <init> (Lorg/jraf/klibregexdsl/RegexNode;ILjava/lang/Integer;Lorg/jraf/klibregexdsl/QuantifierType;)V
+	public synthetic fun <init> (Lorg/jraf/klibregexdsl/RegexNode;ILjava/lang/Integer;Lorg/jraf/klibregexdsl/QuantifierType;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lorg/jraf/klibregexdsl/RegexNode;ILorg/jraf/klibregexdsl/QuantifierType;)V
+	public synthetic fun <init> (Lorg/jraf/klibregexdsl/RegexNode;ILorg/jraf/klibregexdsl/QuantifierType;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/QuantifierType : java/lang/Enum {
+	public static final field GREEDY Lorg/jraf/klibregexdsl/QuantifierType;
+	public static final field POSSESSIVE Lorg/jraf/klibregexdsl/QuantifierType;
+	public static final field RELUCTANT Lorg/jraf/klibregexdsl/QuantifierType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/jraf/klibregexdsl/QuantifierType;
+	public static fun values ()[Lorg/jraf/klibregexdsl/QuantifierType;
+}
+
+public final class org/jraf/klibregexdsl/QuantifiersKt {
+	public static final fun onceOrNotAtAll (Lorg/jraf/klibregexdsl/RegexNode;Lorg/jraf/klibregexdsl/QuantifierType;)Lorg/jraf/klibregexdsl/Quantifier;
+	public static synthetic fun onceOrNotAtAll$default (Lorg/jraf/klibregexdsl/RegexNode;Lorg/jraf/klibregexdsl/QuantifierType;ILjava/lang/Object;)Lorg/jraf/klibregexdsl/Quantifier;
+	public static final fun oneOrMoreTimes (Lorg/jraf/klibregexdsl/RegexNode;Lorg/jraf/klibregexdsl/QuantifierType;)Lorg/jraf/klibregexdsl/Quantifier;
+	public static synthetic fun oneOrMoreTimes$default (Lorg/jraf/klibregexdsl/RegexNode;Lorg/jraf/klibregexdsl/QuantifierType;ILjava/lang/Object;)Lorg/jraf/klibregexdsl/Quantifier;
+	public static final fun repeated (Lorg/jraf/klibregexdsl/RegexNode;Lkotlin/ranges/IntRange;Lorg/jraf/klibregexdsl/QuantifierType;)Lorg/jraf/klibregexdsl/Quantifier;
+	public static synthetic fun repeated$default (Lorg/jraf/klibregexdsl/RegexNode;Lkotlin/ranges/IntRange;Lorg/jraf/klibregexdsl/QuantifierType;ILjava/lang/Object;)Lorg/jraf/klibregexdsl/Quantifier;
+	public static final fun repeatedAtLeast (Lorg/jraf/klibregexdsl/RegexNode;ILorg/jraf/klibregexdsl/QuantifierType;)Lorg/jraf/klibregexdsl/Quantifier;
+	public static synthetic fun repeatedAtLeast$default (Lorg/jraf/klibregexdsl/RegexNode;ILorg/jraf/klibregexdsl/QuantifierType;ILjava/lang/Object;)Lorg/jraf/klibregexdsl/Quantifier;
+	public static final fun repeatedExactly (Lorg/jraf/klibregexdsl/RegexNode;ILorg/jraf/klibregexdsl/QuantifierType;)Lorg/jraf/klibregexdsl/Quantifier;
+	public static synthetic fun repeatedExactly$default (Lorg/jraf/klibregexdsl/RegexNode;ILorg/jraf/klibregexdsl/QuantifierType;ILjava/lang/Object;)Lorg/jraf/klibregexdsl/Quantifier;
+	public static final fun zeroOrMoreTimes (Lorg/jraf/klibregexdsl/RegexNode;Lorg/jraf/klibregexdsl/QuantifierType;)Lorg/jraf/klibregexdsl/Quantifier;
+	public static synthetic fun zeroOrMoreTimes$default (Lorg/jraf/klibregexdsl/RegexNode;Lorg/jraf/klibregexdsl/QuantifierType;ILjava/lang/Object;)Lorg/jraf/klibregexdsl/Quantifier;
+}
+
+public final class org/jraf/klibregexdsl/RangeCharacterClass : org/jraf/klibregexdsl/CharacterClass {
+	public fun <init> (Lkotlin/ranges/CharRange;)V
+	public fun rangeString ()Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/Raw : org/jraf/klibregexdsl/RegexNode {
+	public fun <init> (Ljava/lang/String;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class org/jraf/klibregexdsl/RegexNode {
+	public fun <init> ()V
+	public final fun toRegex ()Lkotlin/text/Regex;
+}
+
+public final class org/jraf/klibregexdsl/Sequence : org/jraf/klibregexdsl/RegexNode {
+	public fun <init> ([Lorg/jraf/klibregexdsl/RegexNode;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/SimpleCharacterClass : org/jraf/klibregexdsl/CharacterClass {
+	public fun <init> ([C)V
+	public fun rangeString ()Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/UnionCharacterClass : org/jraf/klibregexdsl/CharacterClass {
+	public fun <init> ([Lorg/jraf/klibregexdsl/CharacterClass;)V
+	public fun rangeString ()Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/VersionKt {
+	public static final field VERSION Ljava/lang/String;
+}
+

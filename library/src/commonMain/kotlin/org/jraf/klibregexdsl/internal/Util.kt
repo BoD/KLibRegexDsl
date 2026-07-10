@@ -29,5 +29,5 @@ import org.jraf.klibregexdsl.RegexNode
 internal fun <T> Array<out T>.concat(): String = joinToString(separator = "")
 
 internal fun hardCodedNode(hardcoded: String): RegexNode = object : RegexNode() {
-    override fun toString() = hardcoded
+  override fun toString() = hardcoded
 }
