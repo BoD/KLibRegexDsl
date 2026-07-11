@@ -1,9 +1,7 @@
 plugins {
-    kotlin("jvm")
+  alias(libs.plugins.kotlin.jvm)
 }
 
-apply(plugin = "java")
-
 dependencies {
-    implementation(project(":klibregexdsl"))
+  implementation(project(":klibregexdsl"))
 }

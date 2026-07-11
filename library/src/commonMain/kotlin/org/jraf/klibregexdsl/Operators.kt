@@ -27,21 +27,21 @@ package org.jraf.klibregexdsl
 import org.jraf.klibregexdsl.internal.concat
 
 class Sequence(private vararg val nodes: RegexNode) : RegexNode() {
-    override fun toString() = nodes.concat()
+  override fun toString() = nodes.concat()
 }
 
 class Either(private vararg val nodes: RegexNode) : RegexNode() {
-    override fun toString() = nodes.joinToString(separator = "|")
+  override fun toString() = nodes.joinToString(separator = "|")
 }
 
 class Group(private val node: RegexNode) : RegexNode() {
-    override fun toString() = "($node)"
+  override fun toString() = "($node)"
 }
 
 class NamedGroup(private val node: RegexNode, private val name: String) : RegexNode() {
-    override fun toString() = "(?<$name>$node)"
+  override fun toString() = "(?<$name>$node)"
 }
 
 class NonCapturingGroup(private val node: RegexNode) : RegexNode() {
-    override fun toString() = "(?:$node)"
+  override fun toString() = "(?:$node)"
 }

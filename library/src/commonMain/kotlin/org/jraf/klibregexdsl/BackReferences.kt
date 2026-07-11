@@ -27,9 +27,9 @@ package org.jraf.klibregexdsl
 sealed class BackReference : RegexNode()
 
 class IndexedBackReference(private val index: Int) : BackReference() {
-    override fun toString() = "\\$index"
+  override fun toString() = "\\$index"
 }
 
 class NamedBackReference(private val name: String) : BackReference() {
-    override fun toString() = "\\k<$name>"
+  override fun toString() = "\\k<$name>"
 }

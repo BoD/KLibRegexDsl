@@ -1,0 +1,10 @@
+[versions]
+kotlin = "2.4.0"
+librarian = "0.2.2-SNAPSHOT"
+
+[plugins]
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+librarian = { id = "com.gradleup.librarian", version.ref = "librarian" }
+
+[libraries]
