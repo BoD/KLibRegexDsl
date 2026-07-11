@@ -64,4 +64,5 @@ fun main() {
   println(emailRegex.matches("te.st-foo+04@example.net"))
   println(emailRegex.matches("te.st-foo+04@testo65.example.net"))
   println(emailRegex.matches("te.st-foo+04@testo65.ex@mple.net"))
+  println(emailRegex.matches("@"))
 }
