@@ -24,17 +24,19 @@
 
 package org.jraf.klibregexdsl
 
+private val REGEX_META_CHARACTERS = setOf('\\', '.', '[', ']', '{', '}', '(', ')', '<', '>', '*', '+', '-', '=', '!', '?', '^', '$', '|')
+
+private fun String.isPlainRegexLiteral() = none { it in REGEX_META_CHARACTERS }
+
 abstract class RegexNode {
   fun toRegex(): Regex = Regex(toString())
 }
 
 class Characters(private val characters: String) : RegexNode() {
   override fun toString() =
-    if (characters.any { it in "\\.[]{}()<>*+-=!?^\$|" }) characters.escapeForRegex() else characters
+    if (characters.isPlainRegexLiteral()) characters else Regex.escape(characters)
 }
 
 class Raw(private val rawRegexp: String) : RegexNode() {
   override fun toString() = rawRegexp
 }
-
-internal expect fun String.escapeForRegex(): String

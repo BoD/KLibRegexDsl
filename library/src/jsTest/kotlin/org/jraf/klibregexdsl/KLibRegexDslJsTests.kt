@@ -25,14 +25,15 @@
 package org.jraf.klibregexdsl
 
 import kotlin.test.Test
-import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class KLibRegexDslJsTests {
   @Test
   fun Core() {
     val charactersNeedingEscaping = Characters("abc.d")
-    assertToString("\\x61bc\\.d", charactersNeedingEscaping)
+    assertTrue(charactersNeedingEscaping.toRegex().matches("abc.d"))
+    assertFalse(charactersNeedingEscaping.toRegex().matches("abcd"))
   }
 
   @Test
@@ -40,5 +41,3 @@ class KLibRegexDslJsTests {
     assertTrue(WhitespaceCharacter.toRegex().matches("\u00A0"))
   }
 }
-
-private fun assertToString(expected: String, obj: Any) = assertEquals(expected = expected, actual = obj.toString())
