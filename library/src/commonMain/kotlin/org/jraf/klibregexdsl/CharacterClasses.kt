@@ -32,6 +32,8 @@ private val NEED_ESCAPE_CHARACTERS = setOf('-', ']', '\\')
 private const val WHITESPACE_CHARACTER_CLASS_CONTENTS =
   "\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF"
 
+private const val LINE_TERMINATOR_CHARACTER_CLASS_CONTENTS = "\\u000A\\u000D\\u0085\\u2028\\u2029"
+
 private val Char.escapeIfNeeded: String
   get() = if (this in NEED_ESCAPE_CHARACTERS) "\\$this" else this.toString()
 
@@ -76,7 +78,7 @@ fun union(vararg characterClasses: CharacterClass): CharacterClass = UnionCharac
 // region Portable ASCII character classes
 
 /** Any character except a line terminator. */
-val AnyCharacter: CharacterClass = hardCodedCharacterClass(".")
+val AnyCharacter: CharacterClass = hardCodedCharacterClass("[^$LINE_TERMINATOR_CHARACTER_CLASS_CONTENTS]")
 
 /** One ASCII decimal digit. */
 val Digit: CharacterClass = hardCodedCharacterClass("\\d")

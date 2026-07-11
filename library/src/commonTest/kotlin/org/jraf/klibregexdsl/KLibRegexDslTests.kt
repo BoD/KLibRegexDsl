@@ -100,7 +100,6 @@ class KLibRegexDslTests {
 
   @Test
   fun `Portable ASCII character classes`() {
-    assertToString(".", AnyCharacter)
     assertToString("\\d", Digit)
     assertToString("\\D", NonDigit)
     assertToString("\\w", WordCharacter)
@@ -124,14 +123,6 @@ class KLibRegexDslTests {
     assertTrue(regex.matches("\u2003"))
     assertTrue(regex.matches("\uFEFF"))
     assertFalse(regex.matches("a"))
-  }
-
-  @Test
-  fun `Boundary matchers`() {
-    assertToString("^", BeginningOfLine)
-    assertToString("$", EndOfLine)
-    assertToString("\\b", WordBoundary)
-    assertToString("\\B", NonWordBoundary)
   }
 
   @Test

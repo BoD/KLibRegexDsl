@@ -104,7 +104,7 @@ class PortableRegexContractTests {
   @Test
   fun `common shorthand classes compile and match`() {
     assertMatches(AnyCharacter, "a")
-    assertDoesNotMatch(AnyCharacter, "\n")
+    assertDoesNotMatch(AnyCharacter, "\n", "\r", "\u0085", "\u2028", "\u2029")
 
     assertMatches(Digit, "0", "9")
     assertDoesNotMatch(Digit, "a")
@@ -165,6 +165,9 @@ class PortableRegexContractTests {
     val word = Sequence(WordBoundary, Characters("cat"), WordBoundary)
     assertMatches(word, "cat")
     assertDoesNotMatch(word, "cats")
+
+    val nonAsciiLetter = Sequence(WordBoundary, Characters("é"), WordBoundary)
+    assertDoesNotMatch(nonAsciiLetter, "é")
 
     assertMatches(Sequence(Characters("a"), NonWordBoundary, Characters("b")), "ab")
   }

@@ -26,10 +26,18 @@ package org.jraf.klibregexdsl
 
 import org.jraf.klibregexdsl.internal.hardCodedNode
 
+private const val ASCII_WORD_CHARACTER_CLASS = "[A-Za-z0-9_]"
+
 val BeginningOfLine: RegexNode = hardCodedNode("^")
 
 val EndOfLine: RegexNode = hardCodedNode("$")
 
-val WordBoundary: RegexNode = hardCodedNode("\\b")
+/** An ASCII word boundary, using the same word-character definition as [WordCharacter]. */
+val WordBoundary: RegexNode = hardCodedNode(
+  "(?:(?<!$ASCII_WORD_CHARACTER_CLASS)(?=$ASCII_WORD_CHARACTER_CLASS)|(?<=$ASCII_WORD_CHARACTER_CLASS)(?!$ASCII_WORD_CHARACTER_CLASS))",
+)
 
-val NonWordBoundary: RegexNode = hardCodedNode("\\B")
+/** The inverse of [WordBoundary]. */
+val NonWordBoundary: RegexNode = hardCodedNode(
+  "(?:(?<=$ASCII_WORD_CHARACTER_CLASS)(?=$ASCII_WORD_CHARACTER_CLASS)|(?<!$ASCII_WORD_CHARACTER_CLASS)(?!$ASCII_WORD_CHARACTER_CLASS))",
+)
