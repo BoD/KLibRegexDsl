@@ -3,44 +3,44 @@
   <groupId>org.jraf.klibregexdsl</groupId>
   <artifactId>klibregexdsl-macosarm64</artifactId>
   <versioning>
-    <lastUpdated>20260711125527</lastUpdated>
+    <lastUpdated>20260711130553</lastUpdated>
     <snapshot>
-      <timestamp>20260711.125527</timestamp>
+      <timestamp>20260711.130553</timestamp>
       <buildNumber>1</buildNumber>
     </snapshot>
     <snapshotVersions>
       <snapshotVersion>
-        <classifier>sources</classifier>
+        <classifier>metadata</classifier>
         <extension>jar</extension>
-        <value>1.1.0-20260711.125527-1</value>
-        <updated>20260711125527</updated>
-      </snapshotVersion>
-      <snapshotVersion>
-        <extension>pom</extension>
-        <value>1.1.0-20260711.125527-1</value>
-        <updated>20260711125527</updated>
-      </snapshotVersion>
-      <snapshotVersion>
-        <extension>module</extension>
-        <value>1.1.0-20260711.125527-1</value>
-        <updated>20260711125527</updated>
+        <value>1.1.0-20260711.130553-1</value>
+        <updated>20260711130553</updated>
       </snapshotVersion>
       <snapshotVersion>
         <classifier>javadoc</classifier>
         <extension>jar</extension>
-        <value>1.1.0-20260711.125527-1</value>
-        <updated>20260711125527</updated>
+        <value>1.1.0-20260711.130553-1</value>
+        <updated>20260711130553</updated>
       </snapshotVersion>
       <snapshotVersion>
-        <classifier>metadata</classifier>
+        <classifier>sources</classifier>
         <extension>jar</extension>
-        <value>1.1.0-20260711.125527-1</value>
-        <updated>20260711125527</updated>
+        <value>1.1.0-20260711.130553-1</value>
+        <updated>20260711130553</updated>
       </snapshotVersion>
       <snapshotVersion>
         <extension>klib</extension>
-        <value>1.1.0-20260711.125527-1</value>
-        <updated>20260711125527</updated>
+        <value>1.1.0-20260711.130553-1</value>
+        <updated>20260711130553</updated>
+      </snapshotVersion>
+      <snapshotVersion>
+        <extension>pom</extension>
+        <value>1.1.0-20260711.130553-1</value>
+        <updated>20260711130553</updated>
+      </snapshotVersion>
+      <snapshotVersion>
+        <extension>module</extension>
+        <value>1.1.0-20260711.130553-1</value>
+        <updated>20260711130553</updated>
       </snapshotVersion>
     </snapshotVersions>
   </versioning>
