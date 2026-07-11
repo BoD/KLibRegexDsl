@@ -31,6 +31,7 @@ import org.jraf.klibregexdsl.jvm.intersection
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class KLibRegexDslJvmTests {
   @Test
@@ -50,6 +51,23 @@ class KLibRegexDslJvmTests {
   @Test
   fun `JVM native whitespace excludes non-breaking space`() {
     assertFalse(WhitespaceCharacter.toRegex().matches("\u00A0"))
+  }
+
+  @Test
+  fun `JVM-only anchors and possessive quantifiers compile and match`() {
+    listOf(
+      BeginningOfInput,
+      EndOfPreviousMatch,
+      EndOfInputButForTheFinalTerminatorIfAny,
+      EndOfInput,
+    ).forEach { it.toRegex() }
+
+    val possessive = Sequence(
+      Characters("a").zeroOrMoreTimes(type = QuantifierType.POSSESSIVE),
+      Characters("a"),
+    ).toRegex()
+    assertFalse(possessive.matches("aa"))
+    assertTrue(Characters("a").oneOrMoreTimes(type = QuantifierType.POSSESSIVE).toRegex().matches("aa"))
   }
 }
 
