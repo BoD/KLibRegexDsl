@@ -21,42 +21,21 @@ public abstract class org/jraf/klibregexdsl/CharacterClass : org/jraf/klibregexd
 public final class org/jraf/klibregexdsl/CharacterClassesKt {
 	public static final fun characterClass (Lkotlin/ranges/CharRange;)Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun characterClass ([C)Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getAllAscii ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getAlphanumericCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun getAnyCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getAnyCharacterExceptOneInTheGreekBlock ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getAnyLetterExceptAnUppercaseLetter ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getAsciiAlphabeticCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getCharacterInTheGreekBlock ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getControlCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getCurrencySymbol ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getDecimalDigit ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAsciiAlphanumeric ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAsciiDigit ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAsciiHexadecimalDigit ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAsciiLetter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAsciiLowercaseLetter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAsciiUppercaseLetter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAsciiWordCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun getDigit ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getHexadecimalDigit ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getHorizontalWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getJavaLowerCase ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getJavaMirrored ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getJavaUpperCase ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getJavaWhitespace ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getLatinScriptCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getLineBreak ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getLowerCaseAlphabeticCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun getNonDigit ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getNonHorizontalWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getNonVerticalWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun getNonWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun getNonWordCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getPrintableCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getPunctuation ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getSpaceOrTab ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getUnicodeAlphabeticCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getUpperCaseAlphabeticCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getUppercaseLetter ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getVerticalWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getVisibleCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getPortableWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun getWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun getWordCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun intersection ([Lorg/jraf/klibregexdsl/CharacterClass;)Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun negation (Lorg/jraf/klibregexdsl/CharacterClass;)Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun union ([Lorg/jraf/klibregexdsl/CharacterClass;)Lorg/jraf/klibregexdsl/CharacterClass;
 }
@@ -79,11 +58,6 @@ public final class org/jraf/klibregexdsl/Group : org/jraf/klibregexdsl/RegexNode
 public final class org/jraf/klibregexdsl/IndexedBackReference : org/jraf/klibregexdsl/BackReference {
 	public fun <init> (I)V
 	public fun toString ()Ljava/lang/String;
-}
-
-public final class org/jraf/klibregexdsl/IntersectionCharacterClass : org/jraf/klibregexdsl/CharacterClass {
-	public fun <init> ([Lorg/jraf/klibregexdsl/CharacterClass;)V
-	public fun rangeString ()Ljava/lang/String;
 }
 
 public final class org/jraf/klibregexdsl/NamedBackReference : org/jraf/klibregexdsl/BackReference {
@@ -171,5 +145,37 @@ public final class org/jraf/klibregexdsl/UnionCharacterClass : org/jraf/klibrege
 
 public final class org/jraf/klibregexdsl/VersionKt {
 	public static final field VERSION Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/jvm/CharacterClasses_jvmKt {
+	public static final fun getAllAscii ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAlphanumericCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAnyCharacterExceptOneInTheGreekBlock ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAnyLetterExceptAnUppercaseLetter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getAsciiAlphabeticCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getCharacterInTheGreekBlock ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getControlCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getCurrencySymbol ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getDecimalDigit ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getHexadecimalDigit ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getHorizontalWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getJavaLowerCase ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getJavaMirrored ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getJavaUpperCase ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getJavaWhitespace ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getLatinScriptCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getLineBreak ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getLowerCaseAlphabeticCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getNonHorizontalWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getNonVerticalWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getPrintableCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getPunctuation ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getSpaceOrTab ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getUnicodeAlphabeticCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getUpperCaseAlphabeticCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getUppercaseLetter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getVerticalWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getVisibleCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun intersection ([Lorg/jraf/klibregexdsl/CharacterClass;)Lorg/jraf/klibregexdsl/CharacterClass;
 }
 

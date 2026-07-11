@@ -80,12 +80,9 @@ val localPart = union(
 
 val at = Characters("@")
 
-val domain = intersection(
-  union(
-    AlphanumericCharacter,
-    characterClass('.', '-'),
-  ),
-  negation(characterClass('@'))
+val domain = union(
+  AsciiAlphanumeric,
+  characterClass('.', '-'),
 ).oneOrMoreTimes()
 
 val tld = Group(
@@ -103,7 +100,9 @@ val emailRegexNode = Sequence(
   tld
 )
 
-// emailRegexNode.toString() = "[a-zA-Z0-9.+\\-]{1,255}@[[\\p{Alnum}.\\-]&&[^@]]+(\\Q.com\\E|\\Q.net\\E|\\Q.edu\\E|\\Q.org\\E)"
+// emailRegexNode.toString():
+// - JVM: [a-zA-Z0-9.+\-]{1,255}@[a-zA-Z0-9.\-]+(\Q.com\E|\Q.net\E|\Q.edu\E|\Q.org\E)
+// - JS:  [a-zA-Z0-9.+\-]{1,255}@[a-zA-Z0-9.\-]+(\.com|\.net|\.edu|\.org)
 
 val emailRegex: Regex = emailRegexNode.toRegex()
 

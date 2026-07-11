@@ -34,12 +34,9 @@ fun main() {
 
   val at = Characters("@")
 
-  val domain = IntersectionCharacterClass(
-    UnionCharacterClass(
-      AlphanumericCharacter,
-      SimpleCharacterClass('.', '-'),
-    ),
-    NegationCharacterClass(SimpleCharacterClass('@')),
+  val domain = UnionCharacterClass(
+    AsciiAlphanumeric,
+    SimpleCharacterClass('.', '-'),
   ).oneOrMoreTimes()
 
   val tld = Group(

@@ -36,7 +36,8 @@ class KLibRegexDslTests {
     assertToString("abcd", characters)
 
     val charactersNeedingEscaping = Characters("abc.d")
-    assertToString("\\Qabc.d\\E", charactersNeedingEscaping)
+    assertTrue(charactersNeedingEscaping.toRegex().matches("abc.d"))
+    assertFalse(charactersNeedingEscaping.toRegex().matches("abcd"))
 
     val raw = Raw("a|b|(.*)")
     assertToString("a|b|(.*)", raw)
@@ -95,59 +96,35 @@ class KLibRegexDslTests {
     val union = UnionCharacterClass(simple, range)
     assertToString("[abca-z]", union)
 
-    val intersection = IntersectionCharacterClass(simple, range)
-    assertToString("[[abc]&&[a-z]]", intersection)
   }
 
   @Test
-  fun `Predefined character classes`() {
+  fun `Portable ASCII character classes`() {
     assertToString(".", AnyCharacter)
     assertToString("\\d", Digit)
     assertToString("\\D", NonDigit)
-    assertToString("\\h", HorizontalWhitespaceCharacter)
-    assertToString("\\H", NonHorizontalWhitespaceCharacter)
-    assertToString("\\s", WhitespaceCharacter)
-    assertToString("\\S", NonWhitespaceCharacter)
-    assertToString("\\v", VerticalWhitespaceCharacter)
-    assertToString("\\V", NonVerticalWhitespaceCharacter)
     assertToString("\\w", WordCharacter)
     assertToString("\\W", NonWordCharacter)
+    assertToString("\\s", WhitespaceCharacter)
+    assertToString("\\S", NonWhitespaceCharacter)
+    assertToString("[0-9]", AsciiDigit)
+    assertToString("[a-z]", AsciiLowercaseLetter)
+    assertToString("[A-Z]", AsciiUppercaseLetter)
+    assertToString("[a-zA-Z]", AsciiLetter)
+    assertToString("[a-zA-Z0-9]", AsciiAlphanumeric)
+    assertToString("[0-9a-fA-F]", AsciiHexadecimalDigit)
+    assertToString("[a-zA-Z0-9_]", AsciiWordCharacter)
   }
 
   @Test
-  fun `Posix character classes`() {
-    assertToString("\\p{Lower}", LowerCaseAlphabeticCharacter)
-    assertToString("\\p{Upper}", UpperCaseAlphabeticCharacter)
-    assertToString("\\p{ASCII}", AllAscii)
-    assertToString("\\p{Alpha}", AsciiAlphabeticCharacter)
-    assertToString("\\p{Digit}", DecimalDigit)
-    assertToString("\\p{Alnum}", AlphanumericCharacter)
-    assertToString("\\p{Punct}", Punctuation)
-    assertToString("\\p{Graph}", VisibleCharacter)
-    assertToString("\\p{Print}", PrintableCharacter)
-    assertToString("\\p{Blank}", SpaceOrTab)
-    assertToString("\\p{Cntrl}", ControlCharacter)
-    assertToString("\\p{XDigit}", HexadecimalDigit)
-  }
+  fun `Portable whitespace character class`() {
+    val regex = PortableWhitespaceCharacter.toRegex()
 
-  @Test
-  fun `Java lang character classes`() {
-    assertToString("\\p{javaLowerCase}", JavaLowerCase)
-    assertToString("\\p{javaUpperCase}", JavaUpperCase)
-    assertToString("\\p{javaWhitespace}", JavaWhitespace)
-    assertToString("\\p{javaMirrored}", JavaMirrored)
-  }
-
-  @Test
-  fun `Classes for Unicode scripts, blocks, categories and binary properties`() {
-    assertToString("\\p{IsLatin}", LatinScriptCharacter)
-    assertToString("\\p{InGreek}", CharacterInTheGreekBlock)
-    assertToString("\\p{Lu}", UppercaseLetter)
-    assertToString("\\p{IsAlphabetic}", UnicodeAlphabeticCharacter)
-    assertToString("\\p{Sc}", CurrencySymbol)
-    assertToString("\\P{InGreek}", AnyCharacterExceptOneInTheGreekBlock)
-    assertToString("[\\p{L}&&[^\\p{Lu}]]", AnyLetterExceptAnUppercaseLetter)
-    assertToString("\\R", LineBreak)
+    assertTrue(regex.matches(" "))
+    assertTrue(regex.matches("\u00A0"))
+    assertTrue(regex.matches("\u2003"))
+    assertTrue(regex.matches("\uFEFF"))
+    assertFalse(regex.matches("\u0085"))
   }
 
   @Test
@@ -286,12 +263,9 @@ class KLibRegexDslTests {
 
     val at = Characters("@")
 
-    val domain = intersection(
-      union(
-        AlphanumericCharacter,
-        characterClass('.', '-'),
-      ),
-      negation(characterClass('@')),
+    val domain = union(
+      AsciiAlphanumeric,
+      characterClass('.', '-'),
     ).oneOrMoreTimes()
 
     val tld = Group(
@@ -307,11 +281,6 @@ class KLibRegexDslTests {
       at,
       domain,
       tld,
-    )
-
-    assertToString(
-      "[a-zA-Z0-9.+\\-]{1,255}@[[\\p{Alnum}.\\-]&&[^@]]+(\\Q.com\\E|\\Q.net\\E|\\Q.edu\\E|\\Q.org\\E)",
-      emailRegexNode,
     )
 
     val emailRegex: Regex = emailRegexNode.toRegex()

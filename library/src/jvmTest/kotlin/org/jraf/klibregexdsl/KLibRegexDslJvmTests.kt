@@ -24,14 +24,32 @@
 
 package org.jraf.klibregexdsl
 
+import org.jraf.klibregexdsl.jvm.AnyLetterExceptAnUppercaseLetter
+import org.jraf.klibregexdsl.jvm.JavaLowerCase
+import org.jraf.klibregexdsl.jvm.LatinScriptCharacter
+import org.jraf.klibregexdsl.jvm.intersection
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 
 class KLibRegexDslJvmTests {
   @Test
   fun Core() {
     val charactersNeedingEscaping = Characters("abc.d")
     assertToString("\\Qabc.d\\E", charactersNeedingEscaping)
+  }
+
+  @Test
+  fun `JVM character classes`() {
+    assertToString("\\p{javaLowerCase}", JavaLowerCase)
+    assertToString("\\p{IsLatin}", LatinScriptCharacter)
+    assertToString("[\\p{L}&&[^\\p{Lu}]]", AnyLetterExceptAnUppercaseLetter)
+    assertToString("[[abc]&&[a-z]]", intersection(characterClass('a', 'b', 'c'), characterClass('a'..'z')))
+  }
+
+  @Test
+  fun `JVM native whitespace excludes non-breaking space`() {
+    assertFalse(WhitespaceCharacter.toRegex().matches("\u00A0"))
   }
 }
 

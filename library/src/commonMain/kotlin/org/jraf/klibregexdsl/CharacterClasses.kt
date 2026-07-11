@@ -67,102 +67,73 @@ class UnionCharacterClass(private vararg val characterClasses: CharacterClass) :
 fun union(vararg characterClasses: CharacterClass): CharacterClass = UnionCharacterClass(*characterClasses)
 
 
-class IntersectionCharacterClass(private vararg val characterClasses: CharacterClass) : CharacterClass() {
-  override fun rangeString() = characterClasses.joinToString(separator = "&&")
-}
-
-fun intersection(vararg characterClasses: CharacterClass): CharacterClass =
-  IntersectionCharacterClass(*characterClasses)
-
 // endregion
 
 
-// region Predefined character classes
+// region Portable ASCII character classes
 
+/** Any character except a line terminator. */
 val AnyCharacter: CharacterClass = hardCodedCharacterClass(".")
 
+/** One ASCII decimal digit. */
 val Digit: CharacterClass = hardCodedCharacterClass("\\d")
 
+/** Any character except an ASCII decimal digit. */
 val NonDigit: CharacterClass = hardCodedCharacterClass("\\D")
 
-val HorizontalWhitespaceCharacter: CharacterClass = hardCodedCharacterClass("\\h")
-
-val NonHorizontalWhitespaceCharacter: CharacterClass = hardCodedCharacterClass("\\H")
-
-val WhitespaceCharacter: CharacterClass = hardCodedCharacterClass("\\s")
-
-val NonWhitespaceCharacter: CharacterClass = hardCodedCharacterClass("\\S")
-
-val VerticalWhitespaceCharacter: CharacterClass = hardCodedCharacterClass("\\v")
-
-val NonVerticalWhitespaceCharacter: CharacterClass = hardCodedCharacterClass("\\V")
-
+/** One ASCII word character: a letter, decimal digit, or underscore. */
 val WordCharacter: CharacterClass = hardCodedCharacterClass("\\w")
 
+/** Any character except an ASCII word character. */
 val NonWordCharacter: CharacterClass = hardCodedCharacterClass("\\W")
 
-// endregion
+/**
+ * One whitespace character according to the platform's regular-expression engine.
+ *
+ * On the JVM this is `[ \t\n\u000B\f\r]`; on JavaScript it is ECMAScript whitespace, which
+ * also includes several Unicode space characters. Use [PortableWhitespaceCharacter] when the
+ * matched set must be identical on both platforms.
+ */
+val WhitespaceCharacter: CharacterClass = hardCodedCharacterClass("\\s")
 
+/** The complement of [WhitespaceCharacter], using the platform's native semantics. */
+val NonWhitespaceCharacter: CharacterClass = hardCodedCharacterClass("\\S")
 
-// region POSIX character classes (US-ASCII only)
+/**
+ * Whitespace with identical JVM and JavaScript semantics.
+ *
+ * This explicitly matches ECMAScript whitespace: tab through carriage return, space, no-break
+ * space, Ogham space mark, U+2000 through U+200A, line and paragraph separators, narrow
+ * no-break space, medium mathematical space, ideographic space, and byte-order mark.
+ */
+val PortableWhitespaceCharacter: CharacterClass = hardCodedCharacterClass(
+  "[\\u0009-\\u000D\\u0020\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]",
+)
 
-val LowerCaseAlphabeticCharacter: CharacterClass = hardCodedCharacterClass("\\p{Lower}")
+/** One ASCII decimal digit: `0` through `9`. */
+val AsciiDigit: CharacterClass = characterClass('0'..'9')
 
-val UpperCaseAlphabeticCharacter: CharacterClass = hardCodedCharacterClass("\\p{Upper}")
+/** One ASCII lowercase letter: `a` through `z`. */
+val AsciiLowercaseLetter: CharacterClass = characterClass('a'..'z')
 
-val AllAscii: CharacterClass = hardCodedCharacterClass("\\p{ASCII}")
+/** One ASCII uppercase letter: `A` through `Z`. */
+val AsciiUppercaseLetter: CharacterClass = characterClass('A'..'Z')
 
-val AsciiAlphabeticCharacter: CharacterClass = hardCodedCharacterClass("\\p{Alpha}")
+/** One ASCII letter. */
+val AsciiLetter: CharacterClass = union(AsciiLowercaseLetter, AsciiUppercaseLetter)
 
-val DecimalDigit: CharacterClass = hardCodedCharacterClass("\\p{Digit}")
+/** One ASCII letter or decimal digit. */
+val AsciiAlphanumeric: CharacterClass = union(AsciiLetter, AsciiDigit)
 
-val AlphanumericCharacter: CharacterClass = hardCodedCharacterClass("\\p{Alnum}")
+/** One ASCII hexadecimal digit. */
+val AsciiHexadecimalDigit: CharacterClass = union(
+  AsciiDigit,
+  characterClass('a'..'f'),
+  characterClass('A'..'F'),
+)
 
-val Punctuation: CharacterClass = hardCodedCharacterClass("\\p{Punct}")
-
-val VisibleCharacter: CharacterClass = hardCodedCharacterClass("\\p{Graph}")
-
-val PrintableCharacter: CharacterClass = hardCodedCharacterClass("\\p{Print}")
-
-val SpaceOrTab: CharacterClass = hardCodedCharacterClass("\\p{Blank}")
-
-val ControlCharacter: CharacterClass = hardCodedCharacterClass("\\p{Cntrl}")
-
-val HexadecimalDigit: CharacterClass = hardCodedCharacterClass("\\p{XDigit}")
-
-// endregion
-
-
-// region java.lang.Character classes
-
-val JavaLowerCase: CharacterClass = hardCodedCharacterClass("\\p{javaLowerCase}")
-
-val JavaUpperCase: CharacterClass = hardCodedCharacterClass("\\p{javaUpperCase}")
-
-val JavaWhitespace: CharacterClass = hardCodedCharacterClass("\\p{javaWhitespace}")
-
-val JavaMirrored: CharacterClass = hardCodedCharacterClass("\\p{javaMirrored}")
-
-// endregion
-
-
-// region Classes for Unicode scripts, blocks, categories and binary properties
-
-val LatinScriptCharacter: CharacterClass = hardCodedCharacterClass("\\p{IsLatin}")
-
-val CharacterInTheGreekBlock: CharacterClass = hardCodedCharacterClass("\\p{InGreek}")
-
-val UppercaseLetter: CharacterClass = hardCodedCharacterClass("\\p{Lu}")
-
-val UnicodeAlphabeticCharacter: CharacterClass = hardCodedCharacterClass("\\p{IsAlphabetic}")
-
-val CurrencySymbol: CharacterClass = hardCodedCharacterClass("\\p{Sc}")
-
-val AnyCharacterExceptOneInTheGreekBlock: CharacterClass = hardCodedCharacterClass("\\P{InGreek}")
-
-val AnyLetterExceptAnUppercaseLetter: CharacterClass = hardCodedCharacterClass("[\\p{L}&&[^\\p{Lu}]]")
-
-val LineBreak: CharacterClass = hardCodedCharacterClass("\\R")
+/** One ASCII word character: a letter, decimal digit, or underscore. */
+val AsciiWordCharacter: CharacterClass = union(AsciiAlphanumeric, characterClass('_'))
 
 // endregion
 

@@ -26,12 +26,18 @@ package org.jraf.klibregexdsl
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class KLibRegexDslJsTests {
   @Test
   fun Core() {
     val charactersNeedingEscaping = Characters("abc.d")
     assertToString("\\x61bc\\.d", charactersNeedingEscaping)
+  }
+
+  @Test
+  fun `ECMAScript native whitespace includes non-breaking space`() {
+    assertTrue(WhitespaceCharacter.toRegex().matches("\u00A0"))
   }
 }
 
