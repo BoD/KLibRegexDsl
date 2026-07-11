@@ -25,18 +25,18 @@
 package org.jraf.klibregexdsl
 
 fun main() {
-  val localPart = UnionCharacterClass(
-    RangeCharacterClass('a'..'z'),
-    RangeCharacterClass('A'..'Z'),
-    RangeCharacterClass('0'..'9'),
-    SimpleCharacterClass('.', '+', '-'),
+  val localPart = union(
+    characterClass('a'..'z'),
+    characterClass('A'..'Z'),
+    characterClass('0'..'9'),
+    characterClass('.', '+', '-'),
   ).repeated(1..255)
 
   val at = Characters("@")
 
-  val domain = UnionCharacterClass(
+  val domain = union(
     AsciiAlphanumeric,
-    SimpleCharacterClass('.', '-'),
+    characterClass('.', '-'),
   ).oneOrMoreTimes()
 
   val tld = Group(

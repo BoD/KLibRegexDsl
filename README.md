@@ -48,6 +48,9 @@ Which one is easier to read?
 
 Fooled you - the first one isn't even valid (duplicated bracket)! You may have missed it, but I don't blame you: it _is_ easy to miss.
 
+As a bonus, an explicit API can abstract platform-specific differences (did you know `.` doesn't have the exact same meaning on JVM, JS and
+native? See 'Portability' section below).
+
 If that convinced you, continue reading.
 
 ## Usage
@@ -57,7 +60,7 @@ If that convinced you, continue reading.
 ```kotlin
 dependencies {
   /* ... */
-  implementation("org.jraf.klibregexdsl:klibregexdsl:1.0.1")
+  implementation("org.jraf.klibregexdsl:klibregexdsl:1.1.0")
 }
 ```
 
@@ -109,6 +112,35 @@ val emailRegex: Regex = emailRegexNode.toRegex()
 ```
 
 You can also have a look at the [sample](sample/).
+
+## Portability
+
+KLibRegexDsl targets the JVM, JavaScript, and Kotlin/Native on Apple platforms (macOS arm64,
+iOS arm64, and iOS simulator arm64).
+
+The API in `org.jraf.klibregexdsl` is safe to use from `commonMain`: its predefined character
+classes and operators have the same matching behavior on every supported target. This includes
+ASCII classes such as `AsciiAlphanumeric`, Unicode general categories such as `UnicodeLetter`,
+and portable `WhitespaceCharacter`, `AnyCharacter`, and word-boundary matchers.
+
+`toString()` returns a diagnostic representation that can differ by target - use `toRegex()`
+to obtain a regex that adheres to the portability contract.
+
+Engine-specific features are kept out of common code. JVM-only classes and anchors live in
+`org.jraf.klibregexdsl.jvm`:
+
+```kotlin
+import org.jraf.klibregexdsl.jvm.BeginningOfInput
+import org.jraf.klibregexdsl.jvm.JavaWhitespace
+
+val inputOnly = Sequence(BeginningOfInput, Characters("hello"))
+```
+
+JVM code can also use `QuantifierType.POSSESSIVE`; common, JavaScript, and Native code only
+expose `GREEDY` and `RELUCTANT`.
+
+`Raw` deliberately bypasses these guarantees. Use it only when the caller owns the target
+regex syntax.
 
 ## License
 

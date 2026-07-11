@@ -29,7 +29,15 @@ public final class org/jraf/klibregexdsl/CharacterClassesKt {
 	public static final fun getNonDigit ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun getNonWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun getNonWordCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getPortableWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getUnicodeCurrencySymbol ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getUnicodeDecimalDigit ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getUnicodeLetter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getUnicodeLowercaseLetter ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getUnicodeNumber ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getUnicodePunctuation ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getUnicodeSeparator ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getUnicodeSymbol ()Lorg/jraf/klibregexdsl/CharacterClass;
+	public static final fun getUnicodeUppercaseLetter ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun getWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun getWordCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun negation (Lorg/jraf/klibregexdsl/CharacterClass;)Lorg/jraf/klibregexdsl/CharacterClass;
@@ -158,7 +166,6 @@ public final class org/jraf/klibregexdsl/jvm/CharacterClasses_jvmKt {
 	public static final fun getAsciiAlphabeticCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun getCharacterInTheGreekBlock ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun getControlCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
-	public static final fun getCurrencySymbol ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun getDecimalDigit ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun getHexadecimalDigit ()Lorg/jraf/klibregexdsl/CharacterClass;
 	public static final fun getHorizontalWhitespaceCharacter ()Lorg/jraf/klibregexdsl/CharacterClass;
