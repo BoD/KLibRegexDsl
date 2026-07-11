@@ -1,0 +1,116 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../klibregexdsl/1.1.0/klibregexdsl-1.1.0.module",
+    "group": "org.jraf.klibregexdsl",
+    "module": "klibregexdsl",
+    "version": "1.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "macosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "macos_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "klibregexdsl-macosArm64Main-1.1.0.klib",
+          "url": "klibregexdsl-macosarm64-1.1.0.klib",
+          "size": 25093,
+          "sha512": "51e90d974f9fe9facfcb05db7f84006c7cc446e65b946d24734a07c63cfd33ecc9b18549421a0c529c36efb43b3b24fa799c583ded347a986900cf014f1cdbae",
+          "sha256": "a33e4c6359dc5345f163a31873d17cd84271212d35205c71840694141e147601",
+          "sha1": "ae1303ecd713378b2ff6b18eb6bf0065aa8a7ac6",
+          "md5": "9c05b2f3df4730820d5e1969c456b7d2"
+        }
+      ]
+    },
+    {
+      "name": "macosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "macos_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "klibregexdsl-macosarm64-1.1.0-sources.jar",
+          "url": "klibregexdsl-macosarm64-1.1.0-sources.jar",
+          "size": 9921,
+          "sha512": "abe18ad491ff39ff1407c19045b79cbc1f9cd9e62d3fc6d8ac7197a9c9d8e076e458ba2066ce07edae6ca0a8ab5e739c6429a5e0579cb1207ee40751bd75b6b6",
+          "sha256": "c8f0149d08238ab5df0ca5ed5a40a95a9a6a8086518138a9a5bfec04b9733fc2",
+          "sha1": "a410881a04ab247e29eb1a1af175cbdb01f1c64c",
+          "md5": "68907b6cde6cb723c132aebd4c8cef9c"
+        }
+      ]
+    },
+    {
+      "name": "macosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "macos_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "klibregexdsl-macosarm64-1.1.0-metadata.jar",
+          "url": "klibregexdsl-macosarm64-1.1.0-metadata.jar",
+          "size": 2526,
+          "sha512": "7b2ea9c04c1be7a6320b41d4f10a4b23c3ba13b446d7caa217e4867008a0aeb34d72dd52123b92d865393f5c04baee9e99844eeaf504e765345e8f07e59d5d45",
+          "sha256": "87e87b53ba341bb439948238eb8c44bcf602225d99903996b22004a914a6b24d",
+          "sha1": "d43fd55089b996476f5c7dfcbaaba2b4d820c693",
+          "md5": "6085006811c7cab08367dc9944e10130"
+        }
+      ]
+    }
+  ]
+}

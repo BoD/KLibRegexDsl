@@ -1,0 +1,130 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../klibregexdsl/1.1.0/klibregexdsl-1.1.0.module",
+    "group": "org.jraf.klibregexdsl",
+    "module": "klibregexdsl",
+    "version": "1.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "klibregexdsl-js-1.1.0.klib",
+          "url": "klibregexdsl-js-1.1.0.klib",
+          "size": 24437,
+          "sha512": "a0944b8b522c7344bb5d78a6206c5cfce0479879f3b87ab52cbe63895a8505499a2ccdb821771ee97fb7e93f33ecae10e28706bca6ffd1e0278fb5f00472e523",
+          "sha256": "1628340951e2931b3e4a0dba56bf24af31a959cfbf51a5af700674d0856af459",
+          "sha1": "f8432b98ebdac91527ffeca4469bb841b1cf6dfd",
+          "md5": "8723913e7f941da1b49ece041f13b24f"
+        }
+      ]
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "klibregexdsl-js-1.1.0.klib",
+          "url": "klibregexdsl-js-1.1.0.klib",
+          "size": 24437,
+          "sha512": "a0944b8b522c7344bb5d78a6206c5cfce0479879f3b87ab52cbe63895a8505499a2ccdb821771ee97fb7e93f33ecae10e28706bca6ffd1e0278fb5f00472e523",
+          "sha256": "1628340951e2931b3e4a0dba56bf24af31a959cfbf51a5af700674d0856af459",
+          "sha1": "f8432b98ebdac91527ffeca4469bb841b1cf6dfd",
+          "md5": "8723913e7f941da1b49ece041f13b24f"
+        }
+      ]
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "klibregexdsl-js-1.1.0-sources.jar",
+          "url": "klibregexdsl-js-1.1.0-sources.jar",
+          "size": 9873,
+          "sha512": "fbd56f69e6a39680b6b00b22789d7b75fe0cdc56a8c18a3dba8ecb68bec6454f33c715906b2ab6d5ba5b813c306a4ecde2cbb9e8e09d301a762ab5a47eda6e47",
+          "sha256": "f2c6b6a9e75c65e33e0c15357e5b77bd49c2a02bf80ae2a3cec5c4866b11616f",
+          "sha1": "bfa89793fbafef04cabe327ea0748ea1e10e3181",
+          "md5": "28e067714d40d52f73e5cc8d59ec52e9"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.jraf.klibregexdsl",
+    "module": "klibregexdsl",
+    "version": "1.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "klibregexdsl-metadata-1.1.0.jar",
+          "url": "klibregexdsl-1.1.0.jar",
+          "size": 6972,
+          "sha512": "52b3aae2fa4e68bb52700bd59dc996d7cc198926a66d258e35e372a726213331babdbef5749bafa396c5c83bdca0e7415d35fd9fce255a1fd72f8001039d0377",
+          "sha256": "777503231c1304ad3926cf63ba8c0831b7c8882cf6d7dfc12d93569119869d9d",
+          "sha1": "80bbe586bde1b37bfaafe83874333c622faea7eb",
+          "md5": "8c6fd9a80da8e1de41f1661668cbba2a"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "klibregexdsl-kotlin-1.1.0-sources.jar",
+          "url": "klibregexdsl-1.1.0-sources.jar",
+          "size": 9921,
+          "sha512": "59f58b900f561c5073dc38bcd11984cb5b1a2d7562447c477751b0f2751a656ce5b5fec7bffc269eeb8f32a0315c1b170d65469011e7362cf45b9f71d5973f9d",
+          "sha256": "f706c607981f8e9618175b4df0e33c7fabbba1071fbeb3e2aad119bc41045266",
+          "sha1": "ad1367d8140d21ee8f94f8ee4b03ba4f9ba861b9",
+          "md5": "64fd465b23d00ec38de5e0c20081c7da"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../klibregexdsl-iosarm64/1.1.0/klibregexdsl-iosarm64-1.1.0.module",
+        "group": "org.jraf.klibregexdsl",
+        "module": "klibregexdsl-iosarm64",
+        "version": "1.1.0"
+      }
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../klibregexdsl-iosarm64/1.1.0/klibregexdsl-iosarm64-1.1.0.module",
+        "group": "org.jraf.klibregexdsl",
+        "module": "klibregexdsl-iosarm64",
+        "version": "1.1.0"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../klibregexdsl-iosarm64/1.1.0/klibregexdsl-iosarm64-1.1.0.module",
+        "group": "org.jraf.klibregexdsl",
+        "module": "klibregexdsl-iosarm64",
+        "version": "1.1.0"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../klibregexdsl-iossimulatorarm64/1.1.0/klibregexdsl-iossimulatorarm64-1.1.0.module",
+        "group": "org.jraf.klibregexdsl",
+        "module": "klibregexdsl-iossimulatorarm64",
+        "version": "1.1.0"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../klibregexdsl-iossimulatorarm64/1.1.0/klibregexdsl-iossimulatorarm64-1.1.0.module",
+        "group": "org.jraf.klibregexdsl",
+        "module": "klibregexdsl-iossimulatorarm64",
+        "version": "1.1.0"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../klibregexdsl-iossimulatorarm64/1.1.0/klibregexdsl-iossimulatorarm64-1.1.0.module",
+        "group": "org.jraf.klibregexdsl",
+        "module": "klibregexdsl-iossimulatorarm64",
+        "version": "1.1.0"
+      }
+    },
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../klibregexdsl-js/1.1.0/klibregexdsl-js-1.1.0.module",
+        "group": "org.jraf.klibregexdsl",
+        "module": "klibregexdsl-js",
+        "version": "1.1.0"
+      }
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../klibregexdsl-js/1.1.0/klibregexdsl-js-1.1.0.module",
+        "group": "org.jraf.klibregexdsl",
+        "module": "klibregexdsl-js",
+        "version": "1.1.0"
+      }
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../klibregexdsl-js/1.1.0/klibregexdsl-js-1.1.0.module",
+        "group": "org.jraf.klibregexdsl",
+        "module": "klibregexdsl-js",
+        "version": "1.1.0"
+      }
+    },
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../klibregexdsl-jvm/1.1.0/klibregexdsl-jvm-1.1.0.module",
+        "group": "org.jraf.klibregexdsl",
+        "module": "klibregexdsl-jvm",
+        "version": "1.1.0"
+      }
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../klibregexdsl-jvm/1.1.0/klibregexdsl-jvm-1.1.0.module",
+        "group": "org.jraf.klibregexdsl",
+        "module": "klibregexdsl-jvm",
+        "version": "1.1.0"
+      }
+    },
+    {
+      "name": "jvmSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../klibregexdsl-jvm/1.1.0/klibregexdsl-jvm-1.1.0.module",
+        "group": "org.jraf.klibregexdsl",
+        "module": "klibregexdsl-jvm",
+        "version": "1.1.0"
+      }
+    },
+    {
+      "name": "macosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "macos_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../klibregexdsl-macosarm64/1.1.0/klibregexdsl-macosarm64-1.1.0.module",
+        "group": "org.jraf.klibregexdsl",
+        "module": "klibregexdsl-macosarm64",
+        "version": "1.1.0"
+      }
+    },
+    {
+      "name": "macosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "macos_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../klibregexdsl-macosarm64/1.1.0/klibregexdsl-macosarm64-1.1.0.module",
+        "group": "org.jraf.klibregexdsl",
+        "module": "klibregexdsl-macosarm64",
+        "version": "1.1.0"
+      }
+    },
+    {
+      "name": "macosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "macos_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../klibregexdsl-macosarm64/1.1.0/klibregexdsl-macosarm64-1.1.0.module",
+        "group": "org.jraf.klibregexdsl",
+        "module": "klibregexdsl-macosarm64",
+        "version": "1.1.0"
+      }
+    }
+  ]
+}
