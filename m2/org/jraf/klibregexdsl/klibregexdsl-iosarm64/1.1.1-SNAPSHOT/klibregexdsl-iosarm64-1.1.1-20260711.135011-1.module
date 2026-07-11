@@ -1,0 +1,116 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../klibregexdsl/1.1.1-SNAPSHOT/klibregexdsl-1.1.1-SNAPSHOT.module",
+    "group": "org.jraf.klibregexdsl",
+    "module": "klibregexdsl",
+    "version": "1.1.1-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "klibregexdsl-iosArm64Main-1.1.1-SNAPSHOT.klib",
+          "url": "klibregexdsl-iosarm64-1.1.1-SNAPSHOT.klib",
+          "size": 25088,
+          "sha512": "7ddb8d30b04097adf95d7d29689d577afb73dc4cdfeeaf24f583134b97895b341cfd08d4c4c3799412398745c35d0d5e07289c19fe7e475782ebf52d00f9e530",
+          "sha256": "47e065f6bc2dc21302972ad821d94591b4294d5e13a2cb2035a0a1232ad929ee",
+          "sha1": "fb03860a042b0b2bc28e4b9576e67d395de53829",
+          "md5": "be62ba202834ff0bf7d507ad95c24b82"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "klibregexdsl-iosarm64-1.1.1-SNAPSHOT-sources.jar",
+          "url": "klibregexdsl-iosarm64-1.1.1-SNAPSHOT-sources.jar",
+          "size": 9927,
+          "sha512": "33a0e30f5740da7ef6f672c77c60f4dec8df28da0599ae7992d186aa251989625bd4315b2c37e69f2c09a18ce636eac136b742dd26d414a4674f1f92ec402221",
+          "sha256": "7decec4e9cfb96b84879403ac1734b8c3449408ac802bf8a9cbc32b30201981f",
+          "sha1": "10ae0e1483ce47676a563c0c383c116153b65cf1",
+          "md5": "5f9b7038c9b6d25b53ba967bd31dfbbd"
+        }
+      ]
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "klibregexdsl-iosarm64-1.1.1-SNAPSHOT-metadata.jar",
+          "url": "klibregexdsl-iosarm64-1.1.1-SNAPSHOT-metadata.jar",
+          "size": 2526,
+          "sha512": "7b2ea9c04c1be7a6320b41d4f10a4b23c3ba13b446d7caa217e4867008a0aeb34d72dd52123b92d865393f5c04baee9e99844eeaf504e765345e8f07e59d5d45",
+          "sha256": "87e87b53ba341bb439948238eb8c44bcf602225d99903996b22004a914a6b24d",
+          "sha1": "d43fd55089b996476f5c7dfcbaaba2b4d820c693",
+          "md5": "6085006811c7cab08367dc9944e10130"
+        }
+      ]
+    }
+  ]
+}
