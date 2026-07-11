@@ -100,7 +100,7 @@ val WhitespaceCharacter: CharacterClass = hardCodedCharacterClass("\\s")
 val NonWhitespaceCharacter: CharacterClass = hardCodedCharacterClass("\\S")
 
 /**
- * Whitespace with identical JVM and JavaScript semantics.
+ * Whitespace with identical semantics between platforms.
  *
  * This explicitly matches ECMAScript whitespace: tab through carriage return, space, no-break
  * space, Ogham space mark, U+2000 through U+200A, line and paragraph separators, narrow
@@ -134,6 +134,38 @@ val AsciiHexadecimalDigit: CharacterClass = union(
 
 /** One ASCII word character: a letter, decimal digit, or underscore. */
 val AsciiWordCharacter: CharacterClass = union(AsciiAlphanumeric, characterClass('_'))
+
+// endregion
+
+
+// region Portable Unicode general categories
+
+/** One Unicode letter. */
+val UnicodeLetter: CharacterClass = hardCodedCharacterClass("\\p{L}")
+
+/** One Unicode uppercase letter. */
+val UnicodeUppercaseLetter: CharacterClass = hardCodedCharacterClass("\\p{Lu}")
+
+/** One Unicode lowercase letter. */
+val UnicodeLowercaseLetter: CharacterClass = hardCodedCharacterClass("\\p{Ll}")
+
+/** One Unicode decimal digit. */
+val UnicodeDecimalDigit: CharacterClass = hardCodedCharacterClass("\\p{Nd}")
+
+/** One Unicode number. */
+val UnicodeNumber: CharacterClass = hardCodedCharacterClass("\\p{N}")
+
+/** One Unicode punctuation character. */
+val UnicodePunctuation: CharacterClass = hardCodedCharacterClass("\\p{P}")
+
+/** One Unicode symbol. */
+val UnicodeSymbol: CharacterClass = hardCodedCharacterClass("\\p{S}")
+
+/** One Unicode separator. */
+val UnicodeSeparator: CharacterClass = hardCodedCharacterClass("\\p{Z}")
+
+/** One Unicode currency symbol. */
+val UnicodeCurrencySymbol: CharacterClass = hardCodedCharacterClass("\\p{Sc}")
 
 // endregion
 

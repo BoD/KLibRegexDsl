@@ -54,7 +54,6 @@ val LatinScriptCharacter: CharacterClass = hardCodedCharacterClass("\\p{IsLatin}
 val CharacterInTheGreekBlock: CharacterClass = hardCodedCharacterClass("\\p{InGreek}")
 val UppercaseLetter: CharacterClass = hardCodedCharacterClass("\\p{Lu}")
 val UnicodeAlphabeticCharacter: CharacterClass = hardCodedCharacterClass("\\p{IsAlphabetic}")
-val CurrencySymbol: CharacterClass = hardCodedCharacterClass("\\p{Sc}")
 val AnyCharacterExceptOneInTheGreekBlock: CharacterClass = hardCodedCharacterClass("\\P{InGreek}")
 val AnyLetterExceptAnUppercaseLetter: CharacterClass = hardCodedCharacterClass("[\\p{L}&&[^\\p{Lu}]]")
 val LineBreak: CharacterClass = hardCodedCharacterClass("\\R")
