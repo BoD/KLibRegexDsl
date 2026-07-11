@@ -1,0 +1,105 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2026-07-11T12:55:15.099991417"><title>KLibRegexDsl | kLibRegexDsl</title><script type="application/json" id="virtual-toc-data">[{"id":"why","level":0,"title":"Why","anchor":"#why"},{"id":"usage","level":0,"title":"Usage","anchor":"#usage"},{"id":"portability","level":0,"title":"Portability","anchor":"#portability"},{"id":"license","level":0,"title":"License","anchor":"#license"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.10.0-b575/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="KLibRegexDsl | kLibRegexDsl"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="kLibRegexDsl Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/welcome.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="KLibRegexDsl | kLibRegexDsl"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/welcome.html#webpage",
+    "url": "writerside-documentation/welcome.html",
+    "name": "KLibRegexDsl | kLibRegexDsl",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "kLibRegexDsl Help"
+}</script><!-- End Schema.org --></head><body data-id="welcome" data-main-title="KLibRegexDsl" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs="" data-edit-url="https://github.com/BoD/kLibRegexDsl/edit/main/Writerside/topics/welcome.md"><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>kLibRegexDsl  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="welcome" id="welcome.md">KLibRegexDsl</h1><p id="uem1ys_2"><a href="https://central.sonatype.com/namespace/org.jraf.klibregexdsl" id="uem1ys_9" data-external="true" rel="noopener noreferrer"><img alt="Maven Central" src="https://img.shields.io/maven-metadata/v?metadataUrl=https://repo1.maven.org/maven2/org/jraf/klibregexdsl/klibregexdsl/maven-metadata.xml&amp;style=flat-square&amp;label=maven-central&amp;strategy=latestProperty" class="inline-icon-" title="Maven Central" id="uem1ys_11"></a> <a href="https://central.sonatype.com/repository/maven-snapshots/org/jraf/klibregexdsl" id="uem1ys_10" data-external="true" rel="noopener noreferrer"><img alt="Maven Snapshots" src="https://img.shields.io/maven-metadata/v?metadataUrl=https://central.sonatype.com/repository/maven-snapshots/org/jraf/klibregexdsl/klibregexdsl/maven-metadata.xml&amp;style=flat-square&amp;label=snapshots&amp;color=%2315252D&amp;strategy=latestProperty" class="inline-icon-" title="Maven Snapshots" id="uem1ys_12"></a></p><p id="uem1ys_4">A tiny Regex DSL library for Kotlin Multiplatform.</p><section class="chapter"><h2 id="why" data-toc="why">Why</h2><p id="uem1ys_13"><a href="https://en.wikipedia.org/wiki/Regular_expression" id="uem1ys_23" data-external="true" rel="noopener noreferrer">Regular expressions</a> are a powerful tool, but a bit of a nightmare to read and maintain. In fact, they aren't ideal to write either: the syntax is not always intuitive or simple to remember, and it's quite easy to make mistakes - which will typically be detected at run-time only.</p><p id="uem1ys_14">Using a DSL instead fixes these issues (albeit at the cost of verbosity - but as Kotlin developers, we like verbose, don't we?)</p><p id="uem1ys_15">As an illustration, compare these two ways to express <span class="emphasis" id="uem1ys_24">&quot;Time Format HH:MM 12-hour, optional leading 0&quot;</span>:</p><div class="code-block" data-lang="none">
+(0?[1-9]|1[0-2]]):[0-5][0-9]
+</div><p id="uem1ys_17">vs</p><div class="code-block" data-lang="kotlin">
+val hours = Group(
+  Either(
+    Sequence(
+      Characters(&quot;0&quot;).onceOrNotAtAll(),
+      characterClass('1'..'9'),
+    ),
+    Sequence(
+      Characters(&quot;1&quot;),
+      characterClass('0'..'2'),
+    )
+  )
+)
+val separator = Characters(&quot;:&quot;)
+val minutes = Sequence(
+  characterClass('0'..'5'),
+  characterClass('0'..'9'),
+)
+
+val timeRegex = Sequence(
+  hours,
+  separator,
+  minutes
+)
+</div><p id="uem1ys_19">Which one is easier to read?</p><p id="uem1ys_20">Fooled you - the first one isn't even valid (duplicated bracket)! You may have missed it, but I don't blame you: it <span class="emphasis" id="uem1ys_25">is</span> easy to miss.</p><p id="uem1ys_21">As a bonus, an explicit API can abstract platform-specific differences (did you know <code class="code" id="uem1ys_26">.</code> doesn't have the exact same meaning on JVM, JS and native? See 'Portability' section below).</p><p id="uem1ys_22">If that convinced you, continue reading.</p></section><section class="chapter"><h2 id="usage" data-toc="usage">Usage</h2><section class="chapter"><h3 id="1-add-the-dependencies-to-your-project" data-toc="1-add-the-dependencies-to-your-project">1/ Add the dependencies to your project</h3><div class="code-block" data-lang="kotlin">
+dependencies {
+  /* ... */
+  implementation(&quot;org.jraf.klibregexdsl:klibregexdsl:1.1.0&quot;)
+}
+</div><p id="uem1ys_30"><span class="emphasis" id="uem1ys_31">(The artifact is hosted on Maven Central)</span></p></section><section class="chapter"><h3 id="2-use-it" data-toc="2-use-it">2/ Use it</h3><p id="uem1ys_32">The API is pretty self-explanatory so here's an example:</p><div class="code-block" data-lang="kotlin">
+
+// Note: this is of course a very naive implementation of an email regex
+
+val localPart = union(
+  characterClass('a'..'z'),
+  characterClass('A'..'Z'),
+  characterClass('0'..'9'),
+  characterClass('.', '+', '-'),
+).repeated(1..255)
+
+val at = Characters(&quot;@&quot;)
+
+val domain = union(
+  AsciiAlphanumeric,
+  characterClass('.', '-'),
+).oneOrMoreTimes()
+
+val tld = Group(
+  Either(
+    Characters(&quot;.com&quot;),
+    Characters(&quot;.net&quot;),
+    Characters(&quot;.edu&quot;),
+    Characters(&quot;.org&quot;),
+  )
+)
+val emailRegexNode = Sequence(
+  localPart,
+  at,
+  domain,
+  tld
+)
+
+// emailRegexNode.toString():
+// - JVM: [a-zA-Z0-9.+\-]{1,255}@[a-zA-Z0-9.\-]+(\Q.com\E|\Q.net\E|\Q.edu\E|\Q.org\E)
+// - JS:  [a-zA-Z0-9.+\-]{1,255}@[a-zA-Z0-9.\-]+(\.com|\.net|\.edu|\.org)
+
+val emailRegex: Regex = emailRegexNode.toRegex()
+
+</div><p id="uem1ys_34">You can also have a look at the <span id="uem1ys_35">sample</span>.</p></section></section><section class="chapter"><h2 id="portability" data-toc="portability">Portability</h2><p id="uem1ys_36">KLibRegexDsl targets the JVM, JavaScript, and Kotlin/Native on Apple platforms (macOS arm64, iOS arm64, and iOS simulator arm64).</p><p id="uem1ys_37">The API in <code class="code" id="uem1ys_43">org.jraf.klibregexdsl</code> is safe to use from <code class="code" id="uem1ys_44">commonMain</code>: its predefined character classes and operators have the same matching behavior on every supported target. This includes ASCII classes such as <code class="code" id="uem1ys_45">AsciiAlphanumeric</code>, Unicode general categories such as <code class="code" id="uem1ys_46">UnicodeLetter</code>, and portable <code class="code" id="uem1ys_47">WhitespaceCharacter</code>, <code class="code" id="uem1ys_48">AnyCharacter</code>, and word-boundary matchers.</p><p id="uem1ys_38"><code class="code" id="uem1ys_49">toString()</code> returns a diagnostic representation that can differ by target - use <code class="code" id="uem1ys_50">toRegex()</code> to obtain a regex that adheres to the portability contract.</p><p id="uem1ys_39">Engine-specific features are kept out of common code. JVM-only classes and anchors live in <code class="code" id="uem1ys_51">org.jraf.klibregexdsl.jvm</code>:</p><div class="code-block" data-lang="kotlin">
+import org.jraf.klibregexdsl.jvm.BeginningOfInput
+import org.jraf.klibregexdsl.jvm.JavaWhitespace
+
+val inputOnly = Sequence(BeginningOfInput, Characters(&quot;hello&quot;))
+</div><p id="uem1ys_41">JVM code can also use <code class="code" id="uem1ys_52">QuantifierType.POSSESSIVE</code>; common, JavaScript, and Native code only expose <code class="code" id="uem1ys_53">GREEDY</code> and <code class="code" id="uem1ys_54">RELUCTANT</code>.</p><p id="uem1ys_42"><code class="code" id="uem1ys_55">Raw</code> deliberately bypasses these guarantees. Use it only when the caller owns the target regex syntax.</p></section><section class="chapter"><h2 id="license" data-toc="license">License</h2><div class="code-block" data-lang="none">
+Copyright (C) 2020-present Benoit 'BoD' Lubek (BoD@JRAF.org)
+
+Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+</div></section><div class="last-modified">Last modified: 11 July 2026</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.10.0-b575/app.js"></script></body></html>

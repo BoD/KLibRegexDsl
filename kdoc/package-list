@@ -1,0 +1,8 @@
+$dokka.format:html-v1
+$dokka.linkExtension:html
+$dokka.location:org.jraf.klibregexdsl/QuantifierType/entries/#/PointingToDeclaration/klibregexdsl/org.jraf.klibregexdsl/-quantifier-type/[]entries.html
+$dokka.location:org.jraf.klibregexdsl/QuantifierType/valueOf/#kotlin.String/PointingToDeclaration/klibregexdsl/org.jraf.klibregexdsl/-quantifier-type/[]value-of.html
+$dokka.location:org.jraf.klibregexdsl/QuantifierType/values/#/PointingToDeclaration/klibregexdsl/org.jraf.klibregexdsl/-quantifier-type/[]values.html
+module:klibregexdsl
+org.jraf.klibregexdsl
+org.jraf.klibregexdsl.jvm

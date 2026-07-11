@@ -1,0 +1,102 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../klibregexdsl/1.1.0-SNAPSHOT/klibregexdsl-1.1.0-SNAPSHOT.module",
+    "group": "org.jraf.klibregexdsl",
+    "module": "klibregexdsl",
+    "version": "1.1.0-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "klibregexdsl-jvm-1.1.0-SNAPSHOT.jar",
+          "url": "klibregexdsl-jvm-1.1.0-SNAPSHOT.jar",
+          "size": 32830,
+          "sha512": "5f10ceb3f0911fc807765f7f9098592e7134de2925fb0fedd98009c480d4b9c936362d56cd015f71cd397170cac3a44d4642b36aeea8356ef13372e0f6f0e7d1",
+          "sha256": "038bfbce33d1e9e4cbb37c7c59e2420ba50efd9c2c292978f195c59f356d27a7",
+          "sha1": "5972aceac5803ad5b45c8e36c9e145c2c240aaa9",
+          "md5": "2d6c6f4ded8382b69612b7e74ec3ddba"
+        }
+      ]
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "klibregexdsl-jvm-1.1.0-SNAPSHOT.jar",
+          "url": "klibregexdsl-jvm-1.1.0-SNAPSHOT.jar",
+          "size": 32830,
+          "sha512": "5f10ceb3f0911fc807765f7f9098592e7134de2925fb0fedd98009c480d4b9c936362d56cd015f71cd397170cac3a44d4642b36aeea8356ef13372e0f6f0e7d1",
+          "sha256": "038bfbce33d1e9e4cbb37c7c59e2420ba50efd9c2c292978f195c59f356d27a7",
+          "sha1": "5972aceac5803ad5b45c8e36c9e145c2c240aaa9",
+          "md5": "2d6c6f4ded8382b69612b7e74ec3ddba"
+        }
+      ]
+    },
+    {
+      "name": "jvmSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "klibregexdsl-jvm-1.1.0-SNAPSHOT-sources.jar",
+          "url": "klibregexdsl-jvm-1.1.0-SNAPSHOT-sources.jar",
+          "size": 12053,
+          "sha512": "20915fb58f96805d86d4b3f001482f426d72b36543add5f658da4c085ce7c0bf36be1251fb47feb29080b9c9bed81276b0d6f407a775363c86e697c025a96dd8",
+          "sha256": "887725b931db54882fad8469d4ca378dfdb985e135fe00900a886fec3f449310",
+          "sha1": "03a35a68f19fb2fd6d7c58508d89e5aada0bd2fb",
+          "md5": "a97687e0d58415551be41045e2967b39"
+        }
+      ]
+    }
+  ]
+}

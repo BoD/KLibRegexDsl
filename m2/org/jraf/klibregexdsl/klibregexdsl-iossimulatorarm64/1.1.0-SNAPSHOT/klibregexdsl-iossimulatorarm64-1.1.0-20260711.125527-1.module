@@ -1,0 +1,116 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../klibregexdsl/1.1.0-SNAPSHOT/klibregexdsl-1.1.0-SNAPSHOT.module",
+    "group": "org.jraf.klibregexdsl",
+    "module": "klibregexdsl",
+    "version": "1.1.0-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "klibregexdsl-iosSimulatorArm64Main-1.1.0-SNAPSHOT.klib",
+          "url": "klibregexdsl-iossimulatorarm64-1.1.0-SNAPSHOT.klib",
+          "size": 25154,
+          "sha512": "6c8efeb1a0c7a5b146d9f7c61e35b2d28d78abcbfc029f2695f4eb57e9e1772f18df783ae8ea424ebd0a76bce2404c86ae0c956f56f1f908de9a27dfdcc845ab",
+          "sha256": "a3f3d79e6e0f6ff09e2650f633891f3988e796ef4feca9893e4b1b1ced95496e",
+          "sha1": "a388d0751516e76b870bd82c7d4a6b74e9031bf6",
+          "md5": "4fd20d9277b25a45abe6b9ca0959b693"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "klibregexdsl-iossimulatorarm64-1.1.0-SNAPSHOT-sources.jar",
+          "url": "klibregexdsl-iossimulatorarm64-1.1.0-SNAPSHOT-sources.jar",
+          "size": 9928,
+          "sha512": "5ed57f60e54ed4dd20d8c20057ec024aa3fd2810e4b4101c3c8d063c091a9d398a5cb7cfacec9e5fc70c865792feffd595e637ccad9c074db24fcc437be4883e",
+          "sha256": "052deeea3250d3cc107a58c4a8c1d6845192f37e69bed6c046d3d0486c373111",
+          "sha1": "f7375a7246bded493861d6695059475e872e60c7",
+          "md5": "29d79eb97c0d6bbba70b1e2610cd6d99"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "klibregexdsl-iossimulatorarm64-1.1.0-SNAPSHOT-metadata.jar",
+          "url": "klibregexdsl-iossimulatorarm64-1.1.0-SNAPSHOT-metadata.jar",
+          "size": 2526,
+          "sha512": "7b2ea9c04c1be7a6320b41d4f10a4b23c3ba13b446d7caa217e4867008a0aeb34d72dd52123b92d865393f5c04baee9e99844eeaf504e765345e8f07e59d5d45",
+          "sha256": "87e87b53ba341bb439948238eb8c44bcf602225d99903996b22004a914a6b24d",
+          "sha1": "d43fd55089b996476f5c7dfcbaaba2b4d820c693",
+          "md5": "6085006811c7cab08367dc9944e10130"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,984 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>org.jraf.klibregexdsl</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    klibregexdsl-root
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+<dokka-template-command data="{&quot;@class&quot;:&quot;org.jetbrains.dokka.base.templating.ReplaceVersionsCommand&quot;,&quot;location&quot;:&quot;org.jraf.klibregexdsl/index.html&quot;}">1.1.0-SNAPSHOT</dokka-template-command>        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true" data-filter=":klibregexdsl/commonMain">common</button>
+                <button class="platform-tag platform-selector js-like" data-active="" aria-pressed="true" data-filter=":klibregexdsl/jsMain">js</button>
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true" data-filter=":klibregexdsl/jvmMain">jvm</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":klibregexdsl/nativeMain">native</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":klibregexdsl/commonMain" data-filter=":klibregexdsl/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option js-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":klibregexdsl/jsMain" data-filter=":klibregexdsl/jsMain">
+                                <span class="checkbox--icon"></span>
+                                js
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":klibregexdsl/jvmMain" data-filter=":klibregexdsl/jvmMain">
+                                <span class="checkbox--icon"></span>
+                                jvm
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":klibregexdsl/nativeMain" data-filter=":klibregexdsl/nativeMain">
+                                <span class="checkbox--icon"></span>
+                                native
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    klibregexdsl-root
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="klibregexdsl::org.jraf.klibregexdsl////PointingToDeclaration//-852938978">
+  <div class="breadcrumbs"><a href="../index.html">klibregexdsl</a><span class="delimiter">/</span><span class="current">org.jraf.klibregexdsl</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button><button class="section-tab" data-togglable="PROPERTY,EXTENSION_PROPERTY">Properties</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="404203285%2FClasslikes%2F-1583377381" anchor-label="BackReference" id="404203285%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-back-reference/index.html"><span>Back</span><wbr><span><span>Reference</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="404203285%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-back-reference/index.html">BackReference</a> : <a href="-regex-node/index.html">RegexNode</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1540104262%2FClasslikes%2F-1583377381" anchor-label="CharacterClass" id="-1540104262%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-character-class/index.html"><span>Character</span><wbr><span><span>Class</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1540104262%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-character-class/index.html">CharacterClass</a> : <a href="-regex-node/index.html">RegexNode</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-957524609%2FClasslikes%2F-1583377381" anchor-label="Characters" id="-957524609%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-characters/index.html"><span><span>Characters</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-957524609%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-characters/index.html">Characters</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">characters<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-regex-node/index.html">RegexNode</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1570103172%2FClasslikes%2F-1583377381" anchor-label="Either" id="1570103172%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-either/index.html"><span><span>Either</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1570103172%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-either/index.html">Either</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">nodes<span class="token operator">: </span><a href="-regex-node/index.html">RegexNode</a></span></span><span class="token punctuation">)</span> : <a href="-regex-node/index.html">RegexNode</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="64238362%2FClasslikes%2F-1583377381" anchor-label="Group" id="64238362%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-group/index.html"><span><span>Group</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="64238362%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-group/index.html">Group</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">node<span class="token operator">: </span><a href="-regex-node/index.html">RegexNode</a></span></span><span class="token punctuation">)</span> : <a href="-regex-node/index.html">RegexNode</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="730437974%2FClasslikes%2F-1583377381" anchor-label="IndexedBackReference" id="730437974%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-indexed-back-reference/index.html"><span>Indexed</span><wbr><span>Back</span><wbr><span><span>Reference</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="730437974%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-indexed-back-reference/index.html">IndexedBackReference</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span> : <a href="-back-reference/index.html">BackReference</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1354502242%2FClasslikes%2F-1583377381" anchor-label="NamedBackReference" id="-1354502242%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-named-back-reference/index.html"><span>Named</span><wbr><span>Back</span><wbr><span><span>Reference</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1354502242%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-named-back-reference/index.html">NamedBackReference</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-back-reference/index.html">BackReference</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1775375523%2FClasslikes%2F-1583377381" anchor-label="NamedGroup" id="1775375523%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-named-group/index.html"><span>Named</span><wbr><span><span>Group</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1775375523%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-named-group/index.html">NamedGroup</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">node<span class="token operator">: </span><a href="-regex-node/index.html">RegexNode</a><span class="token punctuation">, </span></span><span class="parameter ">name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-regex-node/index.html">RegexNode</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-848716651%2FClasslikes%2F-1583377381" anchor-label="NegationCharacterClass" id="-848716651%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-negation-character-class/index.html"><span>Negation</span><wbr><span>Character</span><wbr><span><span>Class</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-848716651%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-negation-character-class/index.html">NegationCharacterClass</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">characterClass<span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></span></span><span class="token punctuation">)</span> : <a href="-character-class/index.html">CharacterClass</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1783326448%2FClasslikes%2F-1583377381" anchor-label="NonCapturingGroup" id="1783326448%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-non-capturing-group/index.html"><span>Non</span><wbr><span>Capturing</span><wbr><span><span>Group</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1783326448%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-non-capturing-group/index.html">NonCapturingGroup</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">node<span class="token operator">: </span><a href="-regex-node/index.html">RegexNode</a></span></span><span class="token punctuation">)</span> : <a href="-regex-node/index.html">RegexNode</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2015028173%2FClasslikes%2F-1583377381" anchor-label="Quantifier" id="-2015028173%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-quantifier/index.html"><span><span>Quantifier</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2015028173%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-quantifier/index.html">Quantifier</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">node<span class="token operator">: </span><a href="-regex-node/index.html">RegexNode</a><span class="token punctuation">, </span></span><span class="parameter ">from<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">to<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">type<span class="token operator">: </span><a href="-quantifier-type/index.html">QuantifierType</a><span class="token operator"> = </span>QuantifierType.GREEDY</span></span><span class="token punctuation">)</span> : <a href="-regex-node/index.html">RegexNode</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="275177753%2FClasslikes%2F-852938978" anchor-label="QuantifierType" id="275177753%2FClasslikes%2F-852938978" data-filterable-set=":klibregexdsl/commonMain,:klibregexdsl/jsMain,:klibregexdsl/jvmMain,:klibregexdsl/nativeMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain,:klibregexdsl/jsMain,:klibregexdsl/jvmMain,:klibregexdsl/nativeMain" data-filterable-set=":klibregexdsl/commonMain,:klibregexdsl/jsMain,:klibregexdsl/jvmMain,:klibregexdsl/nativeMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-quantifier-type/index.html"><span>Quantifier</span><wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="275177753%2FClasslikes%2F-852938978"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain" data-active="" data-toggle=":klibregexdsl/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":klibregexdsl/jsMain" data-filterable-set=":klibregexdsl/jsMain" data-toggle=":klibregexdsl/jsMain">js</button><button class="platform-bookmark" data-filterable-current=":klibregexdsl/jvmMain" data-filterable-set=":klibregexdsl/jvmMain" data-toggle=":klibregexdsl/jvmMain">jvm</button><button class="platform-bookmark" data-filterable-current=":klibregexdsl/nativeMain" data-filterable-set=":klibregexdsl/nativeMain" data-toggle=":klibregexdsl/nativeMain">native</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">enum </span><a href="-quantifier-type/index.html">QuantifierType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-quantifier-type/index.html">QuantifierType</a><span class="token operator">&gt; </span></div></div><div class="content sourceset-dependent-content" data-togglable=":klibregexdsl/jsMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">enum </span><a href="-quantifier-type/index.html">QuantifierType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-quantifier-type/index.html">QuantifierType</a><span class="token operator">&gt; </span></div></div><div class="content sourceset-dependent-content" data-togglable=":klibregexdsl/jvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">enum </span><a href="-quantifier-type/index.html">QuantifierType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-quantifier-type/index.html">QuantifierType</a><span class="token operator">&gt; </span></div></div><div class="content sourceset-dependent-content" data-togglable=":klibregexdsl/nativeMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">enum </span><a href="-quantifier-type/index.html">QuantifierType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-quantifier-type/index.html">QuantifierType</a><span class="token operator">&gt; </span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1980090829%2FClasslikes%2F-1583377381" anchor-label="RangeCharacterClass" id="1980090829%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-range-character-class/index.html"><span>Range</span><wbr><span>Character</span><wbr><span><span>Class</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1980090829%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-range-character-class/index.html">RangeCharacterClass</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">range<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/-char-range/index.html">CharRange</a></span></span><span class="token punctuation">)</span> : <a href="-character-class/index.html">CharacterClass</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-773164143%2FClasslikes%2F-1583377381" anchor-label="Raw" id="-773164143%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-raw/index.html"><span><span>Raw</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-773164143%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-raw/index.html">Raw</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">rawRegexp<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-regex-node/index.html">RegexNode</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-512001552%2FClasslikes%2F-1583377381" anchor-label="RegexNode" id="-512001552%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-regex-node/index.html"><span>Regex</span><wbr><span><span>Node</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-512001552%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-regex-node/index.html">RegexNode</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-842947064%2FClasslikes%2F-1583377381" anchor-label="Sequence" id="-842947064%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-sequence/index.html"><span><span>Sequence</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-842947064%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-sequence/index.html">Sequence</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">nodes<span class="token operator">: </span><a href="-regex-node/index.html">RegexNode</a></span></span><span class="token punctuation">)</span> : <a href="-regex-node/index.html">RegexNode</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-253007960%2FClasslikes%2F-1583377381" anchor-label="SimpleCharacterClass" id="-253007960%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-simple-character-class/index.html"><span>Simple</span><wbr><span>Character</span><wbr><span><span>Class</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-253007960%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-simple-character-class/index.html">SimpleCharacterClass</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">allowedCharacters<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a></span></span><span class="token punctuation">)</span> : <a href="-character-class/index.html">CharacterClass</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1288541189%2FClasslikes%2F-1583377381" anchor-label="UnionCharacterClass" id="-1288541189%2FClasslikes%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-union-character-class/index.html"><span>Union</span><wbr><span>Character</span><wbr><span><span>Class</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1288541189%2FClasslikes%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-union-character-class/index.html">UnionCharacterClass</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">characterClasses<span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></span></span><span class="token punctuation">)</span> : <a href="-character-class/index.html">CharacterClass</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1434502969%2FProperties%2F-1583377381" anchor-label="AnyCharacter" id="1434502969%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-any-character.html"><span>Any</span><wbr><span><span>Character</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1434502969%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-any-character.html">AnyCharacter</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">Any character except a line terminator.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="515586564%2FProperties%2F-1583377381" anchor-label="AsciiAlphanumeric" id="515586564%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-ascii-alphanumeric.html"><span>Ascii</span><wbr><span><span>Alphanumeric</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="515586564%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-ascii-alphanumeric.html">AsciiAlphanumeric</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One ASCII letter or decimal digit.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="503348378%2FProperties%2F-1583377381" anchor-label="AsciiDigit" id="503348378%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-ascii-digit.html"><span>Ascii</span><wbr><span><span>Digit</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="503348378%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-ascii-digit.html">AsciiDigit</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One ASCII decimal digit: <code class="lang-kotlin">0</code> through <code class="lang-kotlin">9</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2127354287%2FProperties%2F-1583377381" anchor-label="AsciiHexadecimalDigit" id="-2127354287%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-ascii-hexadecimal-digit.html"><span>Ascii</span><wbr><span>Hexadecimal</span><wbr><span><span>Digit</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2127354287%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-ascii-hexadecimal-digit.html">AsciiHexadecimalDigit</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One ASCII hexadecimal digit.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1200722387%2FProperties%2F-1583377381" anchor-label="AsciiLetter" id="-1200722387%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-ascii-letter.html"><span>Ascii</span><wbr><span><span>Letter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1200722387%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-ascii-letter.html">AsciiLetter</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One ASCII letter.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-889654448%2FProperties%2F-1583377381" anchor-label="AsciiLowercaseLetter" id="-889654448%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-ascii-lowercase-letter.html"><span>Ascii</span><wbr><span>Lowercase</span><wbr><span><span>Letter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-889654448%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-ascii-lowercase-letter.html">AsciiLowercaseLetter</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One ASCII lowercase letter: <code class="lang-kotlin">a</code> through <code class="lang-kotlin">z</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-87746033%2FProperties%2F-1583377381" anchor-label="AsciiUppercaseLetter" id="-87746033%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-ascii-uppercase-letter.html"><span>Ascii</span><wbr><span>Uppercase</span><wbr><span><span>Letter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-87746033%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-ascii-uppercase-letter.html">AsciiUppercaseLetter</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One ASCII uppercase letter: <code class="lang-kotlin">A</code> through <code class="lang-kotlin">Z</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-23714616%2FProperties%2F-1583377381" anchor-label="AsciiWordCharacter" id="-23714616%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-ascii-word-character.html"><span>Ascii</span><wbr><span>Word</span><wbr><span><span>Character</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-23714616%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-ascii-word-character.html">AsciiWordCharacter</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One ASCII word character: a letter, decimal digit, or underscore.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="376383740%2FProperties%2F-1583377381" anchor-label="BeginningOfLine" id="376383740%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-beginning-of-line.html"><span>Beginning</span><wbr><span>Of</span><wbr><span><span>Line</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="376383740%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-beginning-of-line.html">BeginningOfLine</a><span class="token operator">: </span><a href="-regex-node/index.html">RegexNode</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-633062953%2FProperties%2F-1583377381" anchor-label="Digit" id="-633062953%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-digit.html"><span><span>Digit</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-633062953%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-digit.html">Digit</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One ASCII decimal digit.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1563324030%2FProperties%2F-1583377381" anchor-label="EndOfLine" id="1563324030%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-end-of-line.html"><span>End</span><wbr><span>Of</span><wbr><span><span>Line</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1563324030%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-end-of-line.html">EndOfLine</a><span class="token operator">: </span><a href="-regex-node/index.html">RegexNode</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1367560534%2FProperties%2F-1583377381" anchor-label="NonDigit" id="1367560534%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-non-digit.html"><span>Non</span><wbr><span><span>Digit</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1367560534%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-non-digit.html">NonDigit</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">Any character except an ASCII decimal digit.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1128020919%2FProperties%2F-1583377381" anchor-label="NonWhitespaceCharacter" id="1128020919%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-non-whitespace-character.html"><span>Non</span><wbr><span>Whitespace</span><wbr><span><span>Character</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1128020919%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-non-whitespace-character.html">NonWhitespaceCharacter</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">Any character other than <a href="-whitespace-character.html">WhitespaceCharacter</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1324195843%2FProperties%2F-1583377381" anchor-label="NonWordBoundary" id="1324195843%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-non-word-boundary.html"><span>Non</span><wbr><span>Word</span><wbr><span><span>Boundary</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1324195843%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-non-word-boundary.html">NonWordBoundary</a><span class="token operator">: </span><a href="-regex-node/index.html">RegexNode</a></div><div class="brief "><p class="paragraph">The inverse of <a href="-word-boundary.html">WordBoundary</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="507936132%2FProperties%2F-1583377381" anchor-label="NonWordCharacter" id="507936132%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-non-word-character.html"><span>Non</span><wbr><span>Word</span><wbr><span><span>Character</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="507936132%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-non-word-character.html">NonWordCharacter</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">Any character except an ASCII word character.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-576462370%2FProperties%2F-1583377381" anchor-label="UnicodeCurrencySymbol" id="-576462370%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-unicode-currency-symbol.html"><span>Unicode</span><wbr><span>Currency</span><wbr><span><span>Symbol</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-576462370%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-unicode-currency-symbol.html">UnicodeCurrencySymbol</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One Unicode currency symbol.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="241258603%2FProperties%2F-1583377381" anchor-label="UnicodeDecimalDigit" id="241258603%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-unicode-decimal-digit.html"><span>Unicode</span><wbr><span>Decimal</span><wbr><span><span>Digit</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="241258603%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-unicode-decimal-digit.html">UnicodeDecimalDigit</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One Unicode decimal digit.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1610124447%2FProperties%2F-1583377381" anchor-label="UnicodeLetter" id="-1610124447%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-unicode-letter.html"><span>Unicode</span><wbr><span><span>Letter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1610124447%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-unicode-letter.html">UnicodeLetter</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One Unicode letter.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1839237276%2FProperties%2F-1583377381" anchor-label="UnicodeLowercaseLetter" id="1839237276%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-unicode-lowercase-letter.html"><span>Unicode</span><wbr><span>Lowercase</span><wbr><span><span>Letter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1839237276%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-unicode-lowercase-letter.html">UnicodeLowercaseLetter</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One Unicode lowercase letter.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-993920610%2FProperties%2F-1583377381" anchor-label="UnicodeNumber" id="-993920610%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-unicode-number.html"><span>Unicode</span><wbr><span><span>Number</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-993920610%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-unicode-number.html">UnicodeNumber</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One Unicode number.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="250965209%2FProperties%2F-1583377381" anchor-label="UnicodePunctuation" id="250965209%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-unicode-punctuation.html"><span>Unicode</span><wbr><span><span>Punctuation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="250965209%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-unicode-punctuation.html">UnicodePunctuation</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One Unicode punctuation character.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="865970990%2FProperties%2F-1583377381" anchor-label="UnicodeSeparator" id="865970990%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-unicode-separator.html"><span>Unicode</span><wbr><span><span>Separator</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="865970990%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-unicode-separator.html">UnicodeSeparator</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One Unicode separator.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1645430319%2FProperties%2F-1583377381" anchor-label="UnicodeSymbol" id="1645430319%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-unicode-symbol.html"><span>Unicode</span><wbr><span><span>Symbol</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1645430319%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-unicode-symbol.html">UnicodeSymbol</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One Unicode symbol.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1653821605%2FProperties%2F-1583377381" anchor-label="UnicodeUppercaseLetter" id="-1653821605%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-unicode-uppercase-letter.html"><span>Unicode</span><wbr><span>Uppercase</span><wbr><span><span>Letter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1653821605%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-unicode-uppercase-letter.html">UnicodeUppercaseLetter</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One Unicode uppercase letter.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1178008268%2FProperties%2F-1583377381" anchor-label="VERSION" id="1178008268%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-v-e-r-s-i-o-n.html"><span><span>VERSION</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1178008268%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-field/index.html"><span class="token annotation builtin">JvmField</span></a></div></div><span class="token keyword">val </span><a href="-v-e-r-s-i-o-n.html">VERSION</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1680363912%2FProperties%2F-1583377381" anchor-label="WhitespaceCharacter" id="-1680363912%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-whitespace-character.html"><span>Whitespace</span><wbr><span><span>Character</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1680363912%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-whitespace-character.html">WhitespaceCharacter</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One whitespace character with identical JVM, JavaScript, and Native semantics.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-682666910%2FProperties%2F-1583377381" anchor-label="WordBoundary" id="-682666910%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-word-boundary.html"><span>Word</span><wbr><span><span>Boundary</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-682666910%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-word-boundary.html">WordBoundary</a><span class="token operator">: </span><a href="-regex-node/index.html">RegexNode</a></div><div class="brief "><p class="paragraph">An ASCII word boundary, using the same word-character definition as <a href="-word-character.html">WordCharacter</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1575267067%2FProperties%2F-1583377381" anchor-label="WordCharacter" id="-1575267067%2FProperties%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-word-character.html"><span>Word</span><wbr><span><span>Character</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1575267067%2FProperties%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-word-character.html">WordCharacter</a><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="brief "><p class="paragraph">One ASCII word character: a letter, decimal digit, or underscore.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1093670121%2FFunctions%2F-1583377381" anchor-label="characterClass" id="1093670121%2FFunctions%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="character-class.html"><span>character</span><wbr><span><span>Class</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1093670121%2FFunctions%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="character-class.html"><span class="token function">characterClass</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">range<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/-char-range/index.html">CharRange</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="character-class.html"><span class="token function">characterClass</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>allowedCharacters<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1999284421%2FFunctions%2F-1583377381" anchor-label="negation" id="-1999284421%2FFunctions%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="negation.html"><span><span>negation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1999284421%2FFunctions%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="negation.html"><span class="token function">negation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">characterClass<span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1871088976%2FFunctions%2F-1583377381" anchor-label="onceOrNotAtAll" id="1871088976%2FFunctions%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="once-or-not-at-all.html"><span>once</span><wbr><span>Or</span><wbr><span>Not</span><wbr><span>At</span><wbr><span><span>All</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1871088976%2FFunctions%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-regex-node/index.html">RegexNode</a><span class="token punctuation">.</span><a href="once-or-not-at-all.html"><span class="token function">onceOrNotAtAll</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">type<span class="token operator">: </span><a href="-quantifier-type/index.html">QuantifierType</a><span class="token operator"> = </span>QuantifierType.GREEDY</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-quantifier/index.html">Quantifier</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1658418201%2FFunctions%2F-1583377381" anchor-label="oneOrMoreTimes" id="1658418201%2FFunctions%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="one-or-more-times.html"><span>one</span><wbr><span>Or</span><wbr><span>More</span><wbr><span><span>Times</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1658418201%2FFunctions%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-regex-node/index.html">RegexNode</a><span class="token punctuation">.</span><a href="one-or-more-times.html"><span class="token function">oneOrMoreTimes</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">type<span class="token operator">: </span><a href="-quantifier-type/index.html">QuantifierType</a><span class="token operator"> = </span>QuantifierType.GREEDY</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-quantifier/index.html">Quantifier</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-964445665%2FFunctions%2F-1583377381" anchor-label="repeated" id="-964445665%2FFunctions%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="repeated.html"><span><span>repeated</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-964445665%2FFunctions%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-regex-node/index.html">RegexNode</a><span class="token punctuation">.</span><a href="repeated.html"><span class="token function">repeated</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">fromTo<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/-int-range/index.html">IntRange</a><span class="token punctuation">, </span></span><span class="parameter ">type<span class="token operator">: </span><a href="-quantifier-type/index.html">QuantifierType</a><span class="token operator"> = </span>QuantifierType.GREEDY</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-quantifier/index.html">Quantifier</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-540447756%2FFunctions%2F-1583377381" anchor-label="repeatedAtLeast" id="-540447756%2FFunctions%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="repeated-at-least.html"><span>repeated</span><wbr><span>At</span><wbr><span><span>Least</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-540447756%2FFunctions%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-regex-node/index.html">RegexNode</a><span class="token punctuation">.</span><a href="repeated-at-least.html"><span class="token function">repeatedAtLeast</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">times<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">type<span class="token operator">: </span><a href="-quantifier-type/index.html">QuantifierType</a><span class="token operator"> = </span>QuantifierType.GREEDY</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-quantifier/index.html">Quantifier</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-401892258%2FFunctions%2F-1583377381" anchor-label="repeatedExactly" id="-401892258%2FFunctions%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="repeated-exactly.html"><span>repeated</span><wbr><span><span>Exactly</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-401892258%2FFunctions%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-regex-node/index.html">RegexNode</a><span class="token punctuation">.</span><a href="repeated-exactly.html"><span class="token function">repeatedExactly</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">times<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">type<span class="token operator">: </span><a href="-quantifier-type/index.html">QuantifierType</a><span class="token operator"> = </span>QuantifierType.GREEDY</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-quantifier/index.html">Quantifier</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="77310171%2FFunctions%2F-1583377381" anchor-label="union" id="77310171%2FFunctions%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="union.html"><span><span>union</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="77310171%2FFunctions%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="union.html"><span class="token function">union</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>characterClasses<span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-character-class/index.html">CharacterClass</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2015352425%2FFunctions%2F-1583377381" anchor-label="zeroOrMoreTimes" id="2015352425%2FFunctions%2F-1583377381" data-filterable-set=":klibregexdsl/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":klibregexdsl/commonMain" data-filterable-set=":klibregexdsl/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="zero-or-more-times.html"><span>zero</span><wbr><span>Or</span><wbr><span>More</span><wbr><span><span>Times</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2015352425%2FFunctions%2F-1583377381"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":klibregexdsl/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-regex-node/index.html">RegexNode</a><span class="token punctuation">.</span><a href="zero-or-more-times.html"><span class="token function">zeroOrMoreTimes</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">type<span class="token operator">: </span><a href="-quantifier-type/index.html">QuantifierType</a><span class="token operator"> = </span>QuantifierType.GREEDY</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-quantifier/index.html">Quantifier</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
