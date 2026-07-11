@@ -53,11 +53,6 @@ class KLibRegexDslJvmTests {
   }
 
   @Test
-  fun `JVM native whitespace excludes non-breaking space`() {
-    assertFalse(WhitespaceCharacter.toRegex().matches("\u00A0"))
-  }
-
-  @Test
   fun `JVM-only syntax is rendered correctly`() {
     assertToString("\\A", BeginningOfInput)
     assertToString("\\G", EndOfPreviousMatch)

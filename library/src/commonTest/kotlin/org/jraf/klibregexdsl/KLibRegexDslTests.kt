@@ -105,8 +105,6 @@ class KLibRegexDslTests {
     assertToString("\\D", NonDigit)
     assertToString("\\w", WordCharacter)
     assertToString("\\W", NonWordCharacter)
-    assertToString("\\s", WhitespaceCharacter)
-    assertToString("\\S", NonWhitespaceCharacter)
     assertToString("[0-9]", AsciiDigit)
     assertToString("[a-z]", AsciiLowercaseLetter)
     assertToString("[A-Z]", AsciiUppercaseLetter)
@@ -117,14 +115,15 @@ class KLibRegexDslTests {
   }
 
   @Test
-  fun `Portable whitespace character class`() {
-    val regex = PortableWhitespaceCharacter.toRegex()
+  fun `Whitespace character class`() {
+    val regex = WhitespaceCharacter.toRegex()
 
     assertTrue(regex.matches(" "))
+    assertTrue(regex.matches("\u0085"))
     assertTrue(regex.matches("\u00A0"))
     assertTrue(regex.matches("\u2003"))
     assertTrue(regex.matches("\uFEFF"))
-    assertFalse(regex.matches("\u0085"))
+    assertFalse(regex.matches("a"))
   }
 
   @Test

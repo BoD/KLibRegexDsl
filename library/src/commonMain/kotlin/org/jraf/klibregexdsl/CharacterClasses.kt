@@ -29,6 +29,9 @@ package org.jraf.klibregexdsl
 
 private val NEED_ESCAPE_CHARACTERS = setOf('-', ']', '\\')
 
+private const val WHITESPACE_CHARACTER_CLASS_CONTENTS =
+  "\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF"
+
 private val Char.escapeIfNeeded: String
   get() = if (this in NEED_ESCAPE_CHARACTERS) "\\$this" else this.toString()
 
@@ -88,27 +91,14 @@ val WordCharacter: CharacterClass = hardCodedCharacterClass("\\w")
 val NonWordCharacter: CharacterClass = hardCodedCharacterClass("\\W")
 
 /**
- * One whitespace character according to the platform's regular-expression engine.
+ * One whitespace character with identical JVM, JavaScript, and Native semantics.
  *
- * On the JVM this is `[ \t\n\u000B\f\r]`; on JavaScript it is ECMAScript whitespace, which
- * also includes several Unicode space characters. Use [PortableWhitespaceCharacter] when the
- * matched set must be identical on both platforms.
+ * This includes Unicode `White_Space` characters and byte-order mark (U+FEFF).
  */
-val WhitespaceCharacter: CharacterClass = hardCodedCharacterClass("\\s")
+val WhitespaceCharacter: CharacterClass = hardCodedCharacterClass("[$WHITESPACE_CHARACTER_CLASS_CONTENTS]")
 
-/** The complement of [WhitespaceCharacter], using the platform's native semantics. */
-val NonWhitespaceCharacter: CharacterClass = hardCodedCharacterClass("\\S")
-
-/**
- * Whitespace with identical semantics between platforms.
- *
- * This explicitly matches ECMAScript whitespace: tab through carriage return, space, no-break
- * space, Ogham space mark, U+2000 through U+200A, line and paragraph separators, narrow
- * no-break space, medium mathematical space, ideographic space, and byte-order mark.
- */
-val PortableWhitespaceCharacter: CharacterClass = hardCodedCharacterClass(
-  "[\\u0009-\\u000D\\u0020\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]",
-)
+/** Any character other than [WhitespaceCharacter]. */
+val NonWhitespaceCharacter: CharacterClass = hardCodedCharacterClass("[^$WHITESPACE_CHARACTER_CLASS_CONTENTS]")
 
 /** One ASCII decimal digit: `0` through `9`. */
 val AsciiDigit: CharacterClass = characterClass('0'..'9')

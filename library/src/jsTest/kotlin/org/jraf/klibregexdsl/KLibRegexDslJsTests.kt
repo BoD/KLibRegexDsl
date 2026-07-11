@@ -36,8 +36,4 @@ class KLibRegexDslJsTests {
     assertFalse(charactersNeedingEscaping.toRegex().matches("abcd"))
   }
 
-  @Test
-  fun `ECMAScript native whitespace includes non-breaking space`() {
-    assertTrue(WhitespaceCharacter.toRegex().matches("\u00A0"))
-  }
 }
