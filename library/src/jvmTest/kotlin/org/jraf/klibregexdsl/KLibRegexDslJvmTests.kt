@@ -25,6 +25,10 @@
 package org.jraf.klibregexdsl
 
 import org.jraf.klibregexdsl.jvm.AnyLetterExceptAnUppercaseLetter
+import org.jraf.klibregexdsl.jvm.BeginningOfInput
+import org.jraf.klibregexdsl.jvm.EndOfInput
+import org.jraf.klibregexdsl.jvm.EndOfInputButForTheFinalTerminatorIfAny
+import org.jraf.klibregexdsl.jvm.EndOfPreviousMatch
 import org.jraf.klibregexdsl.jvm.JavaLowerCase
 import org.jraf.klibregexdsl.jvm.LatinScriptCharacter
 import org.jraf.klibregexdsl.jvm.intersection
@@ -51,6 +55,22 @@ class KLibRegexDslJvmTests {
   @Test
   fun `JVM native whitespace excludes non-breaking space`() {
     assertFalse(WhitespaceCharacter.toRegex().matches("\u00A0"))
+  }
+
+  @Test
+  fun `JVM-only syntax is rendered correctly`() {
+    assertToString("\\A", BeginningOfInput)
+    assertToString("\\G", EndOfPreviousMatch)
+    assertToString("\\Z", EndOfInputButForTheFinalTerminatorIfAny)
+    assertToString("\\z", EndOfInput)
+
+    val simple = characterClass('a', 'b', 'c')
+    assertToString("[abc]?+", simple.onceOrNotAtAll(type = QuantifierType.POSSESSIVE))
+    assertToString("[abc]*+", simple.zeroOrMoreTimes(type = QuantifierType.POSSESSIVE))
+    assertToString("[abc]++", simple.oneOrMoreTimes(type = QuantifierType.POSSESSIVE))
+    assertToString("[abc]{5}+", simple.repeatedExactly(5, type = QuantifierType.POSSESSIVE))
+    assertToString("[abc]{5,}+", simple.repeatedAtLeast(5, type = QuantifierType.POSSESSIVE))
+    assertToString("[abc]{5,12}+", simple.repeated(5..12, type = QuantifierType.POSSESSIVE))
   }
 
   @Test

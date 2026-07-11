@@ -2,12 +2,8 @@ public abstract class org/jraf/klibregexdsl/BackReference : org/jraf/klibregexds
 }
 
 public final class org/jraf/klibregexdsl/BoundaryMatchersKt {
-	public static final fun getBeginningOfInput ()Lorg/jraf/klibregexdsl/RegexNode;
 	public static final fun getBeginningOfLine ()Lorg/jraf/klibregexdsl/RegexNode;
-	public static final fun getEndOfInput ()Lorg/jraf/klibregexdsl/RegexNode;
-	public static final fun getEndOfInputButForTheFinalTerminatorIfAny ()Lorg/jraf/klibregexdsl/RegexNode;
 	public static final fun getEndOfLine ()Lorg/jraf/klibregexdsl/RegexNode;
-	public static final fun getEndOfPreviousMatch ()Lorg/jraf/klibregexdsl/RegexNode;
 	public static final fun getNonWordBoundary ()Lorg/jraf/klibregexdsl/RegexNode;
 	public static final fun getWordBoundary ()Lorg/jraf/klibregexdsl/RegexNode;
 }
@@ -145,6 +141,13 @@ public final class org/jraf/klibregexdsl/UnionCharacterClass : org/jraf/klibrege
 
 public final class org/jraf/klibregexdsl/VersionKt {
 	public static final field VERSION Ljava/lang/String;
+}
+
+public final class org/jraf/klibregexdsl/jvm/BoundaryMatchers_jvmKt {
+	public static final fun getBeginningOfInput ()Lorg/jraf/klibregexdsl/RegexNode;
+	public static final fun getEndOfInput ()Lorg/jraf/klibregexdsl/RegexNode;
+	public static final fun getEndOfInputButForTheFinalTerminatorIfAny ()Lorg/jraf/klibregexdsl/RegexNode;
+	public static final fun getEndOfPreviousMatch ()Lorg/jraf/klibregexdsl/RegexNode;
 }
 
 public final class org/jraf/klibregexdsl/jvm/CharacterClasses_jvmKt {

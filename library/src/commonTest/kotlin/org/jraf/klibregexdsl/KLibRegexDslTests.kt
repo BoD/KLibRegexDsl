@@ -133,10 +133,6 @@ class KLibRegexDslTests {
     assertToString("$", EndOfLine)
     assertToString("\\b", WordBoundary)
     assertToString("\\B", NonWordBoundary)
-    assertToString("\\A", BeginningOfInput)
-    assertToString("\\G", EndOfPreviousMatch)
-    assertToString("\\Z", EndOfInputButForTheFinalTerminatorIfAny)
-    assertToString("\\z", EndOfInput)
   }
 
   @Test
@@ -209,44 +205,6 @@ class KLibRegexDslTests {
     assertToString(
       atLeastNTimesButNotMoreThanMTimesExpected,
       simple.repeated(5..12, type = QuantifierType.RELUCTANT),
-    )
-  }
-
-  @Test
-  fun `Possessive quantifiers`() {
-    val simple = SimpleCharacterClass('a', 'b', 'c')
-
-    val onceOrNotAtAll = Quantifier(simple, from = 0, to = 1, type = QuantifierType.POSSESSIVE)
-    val onceOrNotAtAllExpected = "[abc]?+"
-    assertToString(onceOrNotAtAllExpected, onceOrNotAtAll)
-    assertToString(onceOrNotAtAllExpected, simple.onceOrNotAtAll(type = QuantifierType.POSSESSIVE))
-
-    val zeroOrMoreTimes = Quantifier(simple, from = 0, to = null, type = QuantifierType.POSSESSIVE)
-    val zeroOrMoreTimesExpected = "[abc]*+"
-    assertToString(zeroOrMoreTimesExpected, zeroOrMoreTimes)
-    assertToString(zeroOrMoreTimesExpected, simple.zeroOrMoreTimes(type = QuantifierType.POSSESSIVE))
-
-    val oneOrMoreTimes = Quantifier(simple, from = 1, to = null, type = QuantifierType.POSSESSIVE)
-    val oneOrMoreTimesExpected = "[abc]++"
-    assertToString(oneOrMoreTimesExpected, oneOrMoreTimes)
-    assertToString(oneOrMoreTimesExpected, simple.oneOrMoreTimes(type = QuantifierType.POSSESSIVE))
-
-    val exactlyNTimes = Quantifier(simple, exactly = 5, type = QuantifierType.POSSESSIVE)
-    val exactlyNTimesExpected = "[abc]{5}+"
-    assertToString(exactlyNTimesExpected, exactlyNTimes)
-    assertToString(exactlyNTimesExpected, simple.repeatedExactly(5, type = QuantifierType.POSSESSIVE))
-
-    val atLeastNTimes = Quantifier(simple, from = 5, to = null, type = QuantifierType.POSSESSIVE)
-    val atLeastNTimesExpected = "[abc]{5,}+"
-    assertToString(atLeastNTimesExpected, atLeastNTimes)
-    assertToString(atLeastNTimesExpected, simple.repeatedAtLeast(5, type = QuantifierType.POSSESSIVE))
-
-    val atLeastNTimesButNotMoreThanMTimes = Quantifier(simple, from = 5, to = 12, type = QuantifierType.POSSESSIVE)
-    val atLeastNTimesButNotMoreThanMTimesExpected = "[abc]{5,12}+"
-    assertToString(atLeastNTimesButNotMoreThanMTimesExpected, atLeastNTimesButNotMoreThanMTimes)
-    assertToString(
-      atLeastNTimesButNotMoreThanMTimesExpected,
-      simple.repeated(5..12, type = QuantifierType.POSSESSIVE),
     )
   }
 

@@ -33,12 +33,3 @@ val EndOfLine: RegexNode = hardCodedNode("$")
 val WordBoundary: RegexNode = hardCodedNode("\\b")
 
 val NonWordBoundary: RegexNode = hardCodedNode("\\B")
-
-val BeginningOfInput: RegexNode = hardCodedNode("\\A")
-
-val EndOfPreviousMatch: RegexNode = hardCodedNode("\\G")
-
-val EndOfInputButForTheFinalTerminatorIfAny: RegexNode = hardCodedNode("\\Z")
-
-val EndOfInput: RegexNode = hardCodedNode("\\z")
-

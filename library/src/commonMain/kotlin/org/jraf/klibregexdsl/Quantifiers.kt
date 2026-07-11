@@ -54,10 +54,13 @@ class Quantifier(
   }
 }
 
-enum class QuantifierType(internal val notation: String) {
-  GREEDY(""),
-  RELUCTANT("?"),
-  POSSESSIVE("+"),
+// See https://youtrack.jetbrains.com/issue/KT-61573
+@Suppress("EXPECT_ACTUAL_CLASSIFIERS_ARE_IN_BETA_WARNING")
+expect enum class QuantifierType {
+  GREEDY,
+  RELUCTANT;
+
+  internal val notation: String
 }
 
 fun RegexNode.onceOrNotAtAll(type: QuantifierType = QuantifierType.GREEDY) = Quantifier(
@@ -100,4 +103,3 @@ fun RegexNode.repeatedAtLeast(times: Int, type: QuantifierType = QuantifierType.
   to = null,
   type = type,
 )
-

@@ -1,5 +1,5 @@
 // Klib ABI Dump
-// Targets: [js]
+// Targets: [iosArm64, iosSimulatorArm64, js, macosArm64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -8,7 +8,6 @@
 // Library unique name: <org.jraf.klibregexdsl:klibregexdsl>
 final enum class org.jraf.klibregexdsl/QuantifierType : kotlin/Enum<org.jraf.klibregexdsl/QuantifierType> { // org.jraf.klibregexdsl/QuantifierType|null[0]
     enum entry GREEDY // org.jraf.klibregexdsl/QuantifierType.GREEDY|null[0]
-    enum entry POSSESSIVE // org.jraf.klibregexdsl/QuantifierType.POSSESSIVE|null[0]
     enum entry RELUCTANT // org.jraf.klibregexdsl/QuantifierType.RELUCTANT|null[0]
 
     final val entries // org.jraf.klibregexdsl/QuantifierType.entries|#static{}entries[0]
@@ -135,20 +134,12 @@ final val org.jraf.klibregexdsl/AsciiUppercaseLetter // org.jraf.klibregexdsl/As
     final fun <get-AsciiUppercaseLetter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/AsciiUppercaseLetter.<get-AsciiUppercaseLetter>|<get-AsciiUppercaseLetter>(){}[0]
 final val org.jraf.klibregexdsl/AsciiWordCharacter // org.jraf.klibregexdsl/AsciiWordCharacter|{}AsciiWordCharacter[0]
     final fun <get-AsciiWordCharacter>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/AsciiWordCharacter.<get-AsciiWordCharacter>|<get-AsciiWordCharacter>(){}[0]
-final val org.jraf.klibregexdsl/BeginningOfInput // org.jraf.klibregexdsl/BeginningOfInput|{}BeginningOfInput[0]
-    final fun <get-BeginningOfInput>(): org.jraf.klibregexdsl/RegexNode // org.jraf.klibregexdsl/BeginningOfInput.<get-BeginningOfInput>|<get-BeginningOfInput>(){}[0]
 final val org.jraf.klibregexdsl/BeginningOfLine // org.jraf.klibregexdsl/BeginningOfLine|{}BeginningOfLine[0]
     final fun <get-BeginningOfLine>(): org.jraf.klibregexdsl/RegexNode // org.jraf.klibregexdsl/BeginningOfLine.<get-BeginningOfLine>|<get-BeginningOfLine>(){}[0]
 final val org.jraf.klibregexdsl/Digit // org.jraf.klibregexdsl/Digit|{}Digit[0]
     final fun <get-Digit>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/Digit.<get-Digit>|<get-Digit>(){}[0]
-final val org.jraf.klibregexdsl/EndOfInput // org.jraf.klibregexdsl/EndOfInput|{}EndOfInput[0]
-    final fun <get-EndOfInput>(): org.jraf.klibregexdsl/RegexNode // org.jraf.klibregexdsl/EndOfInput.<get-EndOfInput>|<get-EndOfInput>(){}[0]
-final val org.jraf.klibregexdsl/EndOfInputButForTheFinalTerminatorIfAny // org.jraf.klibregexdsl/EndOfInputButForTheFinalTerminatorIfAny|{}EndOfInputButForTheFinalTerminatorIfAny[0]
-    final fun <get-EndOfInputButForTheFinalTerminatorIfAny>(): org.jraf.klibregexdsl/RegexNode // org.jraf.klibregexdsl/EndOfInputButForTheFinalTerminatorIfAny.<get-EndOfInputButForTheFinalTerminatorIfAny>|<get-EndOfInputButForTheFinalTerminatorIfAny>(){}[0]
 final val org.jraf.klibregexdsl/EndOfLine // org.jraf.klibregexdsl/EndOfLine|{}EndOfLine[0]
     final fun <get-EndOfLine>(): org.jraf.klibregexdsl/RegexNode // org.jraf.klibregexdsl/EndOfLine.<get-EndOfLine>|<get-EndOfLine>(){}[0]
-final val org.jraf.klibregexdsl/EndOfPreviousMatch // org.jraf.klibregexdsl/EndOfPreviousMatch|{}EndOfPreviousMatch[0]
-    final fun <get-EndOfPreviousMatch>(): org.jraf.klibregexdsl/RegexNode // org.jraf.klibregexdsl/EndOfPreviousMatch.<get-EndOfPreviousMatch>|<get-EndOfPreviousMatch>(){}[0]
 final val org.jraf.klibregexdsl/NonDigit // org.jraf.klibregexdsl/NonDigit|{}NonDigit[0]
     final fun <get-NonDigit>(): org.jraf.klibregexdsl/CharacterClass // org.jraf.klibregexdsl/NonDigit.<get-NonDigit>|<get-NonDigit>(){}[0]
 final val org.jraf.klibregexdsl/NonWhitespaceCharacter // org.jraf.klibregexdsl/NonWhitespaceCharacter|{}NonWhitespaceCharacter[0]
